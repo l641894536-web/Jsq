@@ -1,0 +1,350 @@
+<frozen site>:107: RuntimeWarning: Unexpected value in sys.prefix, expected /home/runner/work/Jsq/Jsq/venv, got /home/runner/work/Jsq/Jsq/code/../venv
+<frozen site>:107: RuntimeWarning: Unexpected value in sys.exec_prefix, expected /home/runner/work/Jsq/Jsq/venv, got /home/runner/work/Jsq/Jsq/code/../venv
+[binance] 03:39:54 1097 USD-M symbols in archive
+[binance] 03:40:18 stock perps: ['AAOIUSDT', 'AAPLUSDT', 'ABBVUSDT', 'ACNUSDT', 'ADBEUSDT', 'AGPUUSDT', 'AKAMUSDT', 'ALABUSDT', 'AMATUSDT', 'AMCUSDT', 'AMDUSDT', 'AMGNUSDT', 'AMZNUSDT', 'ANETUSDT', 'APLDUSDT', 'APPUSDT', 'ARMUSDT', 'ASMLUSDT', 'ASTSUSDT', 'AVGOUSDT', 'AXTIUSDT', 'BABAUSDT', 'BACUSDT', 'BEUSDT', 'BITOUSDT', 'BMNRUSDT', 'BNCUSDT', 'BOTUSDT', 'BSPUSDT', 'BWETUSDT', 'BXUSDT', 'CATUSDT', 'CBRSUSDT', 'CEGUSDT', 'CIENUSDT', 'COHRUSDT', 'COINUSDT', 'COSTUSDT', 'CRCLUSDT', 'CRDOUSDT', 'CRMLUSDT', 'CRMUSDT', 'CRWDUSDT', 'CRWVUSDT', 'CSCOUSDT', 'CVNAUSDT', 'CYPHUSDT', 'DDOGUSDT', 'DELLUSDT', 'DISUSDT', 'DJTUSDT', 'DKNGUSDT', 'DRAMUSDT', 'EBAYUSDT', 'EIDOUSDT', 'EQTUSDT', 'ETNUSDT', 'EWJUSDT', 'EWTUSDT', 'EWYUSDT', 'EWZSUSDT', 'EWZUSDT', 'FLEXUSDT', 'FLNCUSDT', 'FWDIUSDT', 'GDXUSDT', 'GEVUSDT', 'GLWUSDT', 'GMEUSDT', 'GOOGLUSDT', 'GPROUSDT', 'GSUSDT', 'GTLBUSDT', 'HDUSDT', 'HIMSUSDT', 'HOODUSDT', 'HPEUSDT', 'HUTUSDT', 'IBITUSDT', 'IBKRUSDT', 'IBMUSDT', 'INTCUSDT', 'INTWUSDT', 'IONQUSDT', 'IRENUSDT', 'IWMUSDT', 'JNJUSDT', 'JPMUSDT', 'KLACUSDT', 'KORUUSDT', 'KOUSDT', 'KSTRUSDT', 'LITEUSDT', 'LLYUSDT', 'LRCXUSDT', 'LYTEUSDT', 'MARAUSDT', 'MCDUSDT', 'MDBUSDT', 'MELIUSDT', 'METAUSDT', 'MPUSDT', 'MRKUSDT', 'MRNAUSDT', 'MRVLUSDT', 'MSFTUSDT', 'MSTRUSDT', 'MSTUUSDT', 'MUUSDT', 'MUUUSDT', 'MVLLUSDT', 'NBISUSDT', 'NETUSDT', 'NFLXUSDT', 'NIOUSDT', 'NKEUSDT', 'NOKUSDT', 'NOWUSDT', 'NVDAUSDT', 'NVDLUSDT', 'NVOUSDT', 'OKLOUSDT', 'ONDSUSDT', 'ORCLUSDT', 'OXYUSDT', 'PANWUSDT', 'PATHUSDT', 'PAYPUSDT', 'PDDUSDT', 'PENGUSDT', 'PFEUSDT', 'PLTRUSDT', 'PYPLUSDT', 'QCOMUSDT', 'QQQUSDT', 'RAMUSDT', 'RDDTUSDT', 'RDWUSDT', 'RIVNUSDT', 'RKLBUSDT', 'RUMUSDT', 'SECZUSDT', 'SHAZUSDT', 'SHOPUSDT', 'SKDDUSDT', 'SKHYUSDT', 'SKUUUSDT', 'SMCIUSDT', 'SMHUSDT', 'SMRUSDT', 'SNOWUSDT', 'SNPSUSDT', 'SNXXUSDT', 'SOFIUSDT', 'SONYUSDT', 'SOXLUSDT', 'SOXSUSDT', 'SOXXUSDT', 'SPCXUSDT', 'SPYUSDT', 'SQQQUSDT', 'STMUSDT', 'STRCUSDT', 'TBTUSDT', 'TEAMUSDT', 'TEMUSDT', 'TERUSDT', 'TMFUSDT', 'TQQQUSDT', 'TSLAUSDT', 'TSLLUSDT', 'TSMUSDT', 'TTWOUSDT', 'TWSTUSDT', 'TXNUSDT', 'TZAUSDT', 'UBERUSDT', 'UNHUSDT', 'URNMUSDT', 'USARUSDT', 'UVXYUSDT', 'VKTXUSDT', 'VRTUSDT', 'VSTUSDT', 'VUSDT', 'WDCUSDT', 'WENUSDT', 'WMTUSDT', 'XBIUSDT', 'XLEUSDT', 'XOMUSDT', 'ZCSHUSDT', 'ZMUSDT', 'ZSUSDT']
+[binance] 03:40:18 planning 1387 symbol/interval jobs
+[binance] 03:40:27 3 archive files to download
+[binance] 03:40:28 1d: +0 rows
+[binance] 03:40:28 spot_15m: +96 rows
+[binance] 03:40:28 spot_1h: +24 rows
+[binance_extra] 03:40:28 archive monthly: ['aggTrades', 'bookTicker', 'fundingRate', 'indexPriceKlines', 'klines', 'markPriceKlines', 'premiumIndexKlines', 'trades'] daily: ['aggTrades', 'bookDepth', 'bookTicker', 'indexPriceKlines', 'klines', 'markPriceKlines', 'metrics', 'premiumIndexKlines', 'trades']
+[binance_extra] 03:40:32 funding: 0 monthly files listed to fetch
+[binance_extra] 03:40:56 metrics: nothing new listed
+[dukascopy] 03:44:30 30 symbol-months to fetch, probing 0 new symbols, skipping 34 absent symbols / 1054 absent months
+[dukascopy] ERROR ANETUSUSD 2024-12: HTTPSConnectionPool(host='datafeed.dukascopy.com', port=443): Read timed out. (read timeout=10)
+[dukascopy] ERROR ANETUSUSD 2025-01: HTTPSConnectionPool(host='datafeed.dukascopy.com', port=443): Read timed out. (read timeout=10)
+[dukascopy] ERROR ANETUSUSD 2025-07: 503 Server Error: Service Unavailable for url: https://datafeed.dukascopy.com/datafeed/ANETUSUSD/2025/06/BID_candles_hour_1.bi5
+[dukascopy] ERROR ANETUSUSD 2025-09: HTTPSConnectionPool(host='datafeed.dukascopy.com', port=443): Read timed out. (read timeout=20)
+[dukascopy] ERROR ANETUSUSD 2025-10: HTTPSConnectionPool(host='datafeed.dukascopy.com', port=443): Read timed out. (read timeout=10)
+[dukascopy] ERROR ANETUSUSD 2025-12: HTTPSConnectionPool(host='datafeed.dukascopy.com', port=443): Max retries exceeded with url: /datafeed/ANETUSUSD/2025/11/BID_candles_hour_1.bi5 (Caused by ConnectTimeoutError(<HTTPSConnection(host='datafeed.dukascopy.com', port=443) at 0x7eb7dc4ac690>, 'Connection to datafeed.dukascopy.com timed out. (connect timeout=10)'))
+[dukascopy] ERROR CVNAUSUSD 2026-11: 503 Server Error: Service Unavailable for url: https://datafeed.dukascopy.com/datafeed/CVNAUSUSD/2026/10/BID_candles_hour_1.bi5
+[dukascopy] ERROR CMCSAUSUSD 2026-01: 503 Server Error: Service Unavailable for url: https://datafeed.dukascopy.com/datafeed/CMCSAUSUSD/2026/00/BID_candles_hour_1.bi5
+[dukascopy] 04:05:29 1h: +0 rows from 0 files
+[dukascopy] 04:05:42 5m: 29 symbol-months to fetch
+[dukascopy] ERROR 5m AMDUSUSD 2026-11: 04: 503 Server Error: Service Unavailable for url: https://datafeed.dukascopy.com/datafeed/AMDUSUSD/2026/10/04/BID_candles_m; 05: HTTPSConnectionPool(host='datafeed.dukascopy.com', port=443): Max retries exceeded with url: /datafeed/AMDUSUSD/2026/10/; 11: 503 Server Error: Service Unavailable for url: https://datafeed.dukascopy.com/datafeed/AMDUSUSD/2026/10/11/BID_candles_m
+[dukascopy] ERROR 5m DELLUSUSD 2020-01: 01: 503 Server Error: Service Unavailable for url: https://datafeed.dukascopy.com/datafeed/DELLUSUSD/2020/00/01/BID_candles_; 02: HTTPSConnectionPool(host='datafeed.dukascopy.com', port=443): Max retries exceeded with url: /datafeed/DELLUSUSD/2020/00; 12: HTTPSConnectionPool(host='datafeed.dukascopy.com', port=443): Max retries exceeded with url: /datafeed/DELLUSUSD/2020/00
+[dukascopy] ERROR 5m DELLUSUSD 2020-02: 03: 503 Server Error: Service Unavailable for url: https://datafeed.dukascopy.com/datafeed/DELLUSUSD/2020/01/03/BID_candles_; 05: HTTPSConnectionPool(host='datafeed.dukascopy.com', port=443): Max retries exceeded with url: /datafeed/DELLUSUSD/2020/01; 13: 503 Server Error: Service Unavailable for url: https://datafeed.dukascopy.com/datafeed/DELLUSUSD/2020/01/13/BID_candles_
+[dukascopy] ERROR 5m DELLUSUSD 2020-03: 06: 503 Server Error: Service Unavailable for url: https://datafeed.dukascopy.com/datafeed/DELLUSUSD/2020/02/06/BID_candles_; 08: HTTPSConnectionPool(host='datafeed.dukascopy.com', port=443): Read timed out. (read timeout=10); 09: HTTPSConnectionPool(host='datafeed.dukascopy.com', port=443): Max retries exceeded with url: /datafeed/DELLUSUSD/2020/02
+[dukascopy] ERROR 5m DELLUSUSD 2020-04: 01: HTTPSConnectionPool(host='datafeed.dukascopy.com', port=443): Read timed out. (read timeout=20); 03: 503 Server Error: Service Unavailable for url: https://datafeed.dukascopy.com/datafeed/DELLUSUSD/2020/03/03/BID_candles_; 05: HTTPSConnectionPool(host='datafeed.dukascopy.com', port=443): Max retries exceeded with url: /datafeed/DELLUSUSD/2020/03
+[dukascopy] ERROR 5m DELLUSUSD 2020-05: 06: 503 Server Error: Service Unavailable for url: https://datafeed.dukascopy.com/datafeed/DELLUSUSD/2020/04/06/BID_candles_; 07: HTTPSConnectionPool(host='datafeed.dukascopy.com', port=443): Read timed out. (read timeout=10); 08: HTTPSConnectionPool(host='datafeed.dukascopy.com', port=443): Read timed out. (read timeout=20)
+[dukascopy] ERROR 5m DELLUSUSD 2020-06: 02: HTTPSConnectionPool(host='datafeed.dukascopy.com', port=443): Read timed out. (read timeout=10); 04: 503 Server Error: Service Unavailable for url: https://datafeed.dukascopy.com/datafeed/DELLUSUSD/2020/05/04/BID_candles_; 05: HTTPSConnectionPool(host='datafeed.dukascopy.com', port=443): Max retries exceeded with url: /datafeed/DELLUSUSD/2020/05
+[dukascopy] ERROR 5m DELLUSUSD 2020-07: 01: 503 Server Error: Service Unavailable for url: https://datafeed.dukascopy.com/datafeed/DELLUSUSD/2020/06/01/BID_candles_; 02: HTTPSConnectionPool(host='datafeed.dukascopy.com', port=443): Max retries exceeded with url: /datafeed/DELLUSUSD/2020/06; 14: HTTPSConnectionPool(host='datafeed.dukascopy.com', port=443): Read timed out. (read timeout=20)
+[dukascopy] ERROR 5m DELLUSUSD 2020-08: 02: 503 Server Error: Service Unavailable for url: https://datafeed.dukascopy.com/datafeed/DELLUSUSD/2020/07/02/BID_candles_; 03: HTTPSConnectionPool(host='datafeed.dukascopy.com', port=443): Read timed out. (read timeout=20); 04: 503 Server Error: Service Unavailable for url: https://datafeed.dukascopy.com/datafeed/DELLUSUSD/2020/07/04/BID_candles_
+[dukascopy] ERROR 5m DELLUSUSD 2020-09: 13: HTTPSConnectionPool(host='datafeed.dukascopy.com', port=443): Read timed out. (read timeout=20); 15: HTTPSConnectionPool(host='datafeed.dukascopy.com', port=443): Max retries exceeded with url: /datafeed/DELLUSUSD/2020/08; 16: HTTPSConnectionPool(host='datafeed.dukascopy.com', port=443): Read timed out. (read timeout=10)
+[dukascopy] ERROR 5m DELLUSUSD 2020-10: 14: HTTPSConnectionPool(host='datafeed.dukascopy.com', port=443): Read timed out. (read timeout=10); 15: HTTPSConnectionPool(host='datafeed.dukascopy.com', port=443): Max retries exceeded with url: /datafeed/DELLUSUSD/2020/09; 21: HTTPSConnectionPool(host='datafeed.dukascopy.com', port=443): Max retries exceeded with url: /datafeed/DELLUSUSD/2020/09
+[dukascopy] ERROR 5m DELLUSUSD 2020-11: 05: HTTPSConnectionPool(host='datafeed.dukascopy.com', port=443): Read timed out. (read timeout=10); 06: HTTPSConnectionPool(host='datafeed.dukascopy.com', port=443): Max retries exceeded with url: /datafeed/DELLUSUSD/2020/10; 11: HTTPSConnectionPool(host='datafeed.dukascopy.com', port=443): Max retries exceeded with url: /datafeed/DELLUSUSD/2020/10
+[dukascopy] ERROR 5m DELLUSUSD 2020-12: 01: HTTPSConnectionPool(host='datafeed.dukascopy.com', port=443): Read timed out. (read timeout=20); 02: HTTPSConnectionPool(host='datafeed.dukascopy.com', port=443): Read timed out. (read timeout=10); 07: HTTPSConnectionPool(host='datafeed.dukascopy.com', port=443): Read timed out. (read timeout=20)
+[dukascopy] ERROR 5m DELLUSUSD 2021-01: 13: 503 Server Error: Service Unavailable for url: https://datafeed.dukascopy.com/datafeed/DELLUSUSD/2021/00/13/BID_candles_; 14: HTTPSConnectionPool(host='datafeed.dukascopy.com', port=443): Read timed out. (read timeout=10); 15: HTTPSConnectionPool(host='datafeed.dukascopy.com', port=443): Max retries exceeded with url: /datafeed/DELLUSUSD/2021/00
+[dukascopy] ERROR 5m DELLUSUSD 2021-02: 03: HTTPSConnectionPool(host='datafeed.dukascopy.com', port=443): Read timed out. (read timeout=20); 08: 503 Server Error: Service Unavailable for url: https://datafeed.dukascopy.com/datafeed/DELLUSUSD/2021/01/08/BID_candles_; 10: HTTPSConnectionPool(host='datafeed.dukascopy.com', port=443): Max retries exceeded with url: /datafeed/DELLUSUSD/2021/01
+[dukascopy] ERROR 5m DELLUSUSD 2021-03: 01: HTTPSConnectionPool(host='datafeed.dukascopy.com', port=443): Max retries exceeded with url: /datafeed/DELLUSUSD/2021/02; 12: 503 Server Error: Service Unavailable for url: https://datafeed.dukascopy.com/datafeed/DELLUSUSD/2021/02/12/BID_candles_; 14: HTTPSConnectionPool(host='datafeed.dukascopy.com', port=443): Max retries exceeded with url: /datafeed/DELLUSUSD/2021/02
+[dukascopy] ERROR 5m DELLUSUSD 2021-04: 01: HTTPSConnectionPool(host='datafeed.dukascopy.com', port=443): Read timed out. (read timeout=10); 05: HTTPSConnectionPool(host='datafeed.dukascopy.com', port=443): Read timed out. (read timeout=10); 15: HTTPSConnectionPool(host='datafeed.dukascopy.com', port=443): Read timed out. (read timeout=20)
+[dukascopy] ERROR 5m DELLUSUSD 2021-05: 02: HTTPSConnectionPool(host='datafeed.dukascopy.com', port=443): Max retries exceeded with url: /datafeed/DELLUSUSD/2021/04; 03: 503 Server Error: Service Unavailable for url: https://datafeed.dukascopy.com/datafeed/DELLUSUSD/2021/04/03/BID_candles_; 05: HTTPSConnectionPool(host='datafeed.dukascopy.com', port=443): Max retries exceeded with url: /datafeed/DELLUSUSD/2021/04
+[dukascopy] ERROR 5m DELLUSUSD 2021-06: 01: 503 Server Error: Service Unavailable for url: https://datafeed.dukascopy.com/datafeed/DELLUSUSD/2021/05/01/BID_candles_; 04: HTTPSConnectionPool(host='datafeed.dukascopy.com', port=443): Max retries exceeded with url: /datafeed/DELLUSUSD/2021/05; 09: 503 Server Error: Service Unavailable for url: https://datafeed.dukascopy.com/datafeed/DELLUSUSD/2021/05/09/BID_candles_
+[dukascopy] ERROR 5m DELLUSUSD 2021-07: 12: 503 Server Error: Service Unavailable for url: https://datafeed.dukascopy.com/datafeed/DELLUSUSD/2021/06/12/BID_candles_; 13: HTTPSConnectionPool(host='datafeed.dukascopy.com', port=443): Max retries exceeded with url: /datafeed/DELLUSUSD/2021/06; 14: 503 Server Error: Service Unavailable for url: https://datafeed.dukascopy.com/datafeed/DELLUSUSD/2021/06/14/BID_candles_
+[dukascopy] ERROR 5m DELLUSUSD 2021-08: 01: HTTPSConnectionPool(host='datafeed.dukascopy.com', port=443): Max retries exceeded with url: /datafeed/DELLUSUSD/2021/07; 03: 503 Server Error: Service Unavailable for url: https://datafeed.dukascopy.com/datafeed/DELLUSUSD/2021/07/03/BID_candles_; 04: HTTPSConnectionPool(host='datafeed.dukascopy.com', port=443): Max retries exceeded with url: /datafeed/DELLUSUSD/2021/07
+[dukascopy] ERROR 5m DELLUSUSD 2021-09: 01: HTTPSConnectionPool(host='datafeed.dukascopy.com', port=443): Read timed out. (read timeout=10); 06: 503 Server Error: Service Unavailable for url: https://datafeed.dukascopy.com/datafeed/DELLUSUSD/2021/08/06/BID_candles_; 14: HTTPSConnectionPool(host='datafeed.dukascopy.com', port=443): Read timed out. (read timeout=10)
+[dukascopy] ERROR 5m DELLUSUSD 2021-10: 11: HTTPSConnectionPool(host='datafeed.dukascopy.com', port=443): Max retries exceeded with url: /datafeed/DELLUSUSD/2021/09; 12: HTTPSConnectionPool(host='datafeed.dukascopy.com', port=443): Read timed out. (read timeout=10); 15: 503 Server Error: Service Unavailable for url: https://datafeed.dukascopy.com/datafeed/DELLUSUSD/2021/09/15/BID_candles_
+[dukascopy] ERROR 5m DELLUSUSD 2021-11: 01: HTTPSConnectionPool(host='datafeed.dukascopy.com', port=443): Max retries exceeded with url: /datafeed/DELLUSUSD/2021/10; 02: 503 Server Error: Service Unavailable for url: https://datafeed.dukascopy.com/datafeed/DELLUSUSD/2021/10/02/BID_candles_; 03: HTTPSConnectionPool(host='datafeed.dukascopy.com', port=443): Max retries exceeded with url: /datafeed/DELLUSUSD/2021/10
+[dukascopy] ERROR 5m DELLUSUSD 2021-12: 01: HTTPSConnectionPool(host='datafeed.dukascopy.com', port=443): Max retries exceeded with url: /datafeed/DELLUSUSD/2021/11; 06: HTTPSConnectionPool(host='datafeed.dukascopy.com', port=443): Max retries exceeded with url: /datafeed/DELLUSUSD/2021/11; 07: HTTPSConnectionPool(host='datafeed.dukascopy.com', port=443): Max retries exceeded with url: /datafeed/DELLUSUSD/2021/11
+[dukascopy] ERROR 5m DELLUSUSD 2022-01: 02: HTTPSConnectionPool(host='datafeed.dukascopy.com', port=443): Max retries exceeded with url: /datafeed/DELLUSUSD/2022/00; 05: 503 Server Error: Service Unavailable for url: https://datafeed.dukascopy.com/datafeed/DELLUSUSD/2022/00/05/BID_candles_; 07: HTTPSConnectionPool(host='datafeed.dukascopy.com', port=443): Read timed out. (read timeout=10)
+[dukascopy] ERROR 5m DELLUSUSD 2022-02: 01: HTTPSConnectionPool(host='datafeed.dukascopy.com', port=443): Read timed out. (read timeout=10); 02: 503 Server Error: Service Unavailable for url: https://datafeed.dukascopy.com/datafeed/DELLUSUSD/2022/01/02/BID_candles_; 03: HTTPSConnectionPool(host='datafeed.dukascopy.com', port=443): Max retries exceeded with url: /datafeed/DELLUSUSD/2022/01
+[dukascopy] ERROR 5m DELLUSUSD 2022-03: 08: HTTPSConnectionPool(host='datafeed.dukascopy.com', port=443): Read timed out. (read timeout=10); 09: HTTPSConnectionPool(host='datafeed.dukascopy.com', port=443): Read timed out. (read timeout=20); 11: HTTPSConnectionPool(host='datafeed.dukascopy.com', port=443): Max retries exceeded with url: /datafeed/DELLUSUSD/2022/02
+[dukascopy] ERROR 5m DELLUSUSD 2022-04: 01: HTTPSConnectionPool(host='datafeed.dukascopy.com', port=443): Read timed out. (read timeout=10); 03: HTTPSConnectionPool(host='datafeed.dukascopy.com', port=443): Read timed out. (read timeout=20); 04: HTTPSConnectionPool(host='datafeed.dukascopy.com', port=443): Read timed out. (read timeout=10)
+[dukascopy] 05:56:48 5m: +0 rows from 0 months, 29 months still missing
+[us] 05:57:19 daily ok 687/687, +673 rows
+[a_share] 05:58:43 target end date 2026-12-04
+[a_share] 06:06:48 0 stocks to fetch (5542 in universe)
+[a_share] ERROR factor sz.000892: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.000895: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.000897: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.000890: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.000898: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.000893: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.000899: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.000900: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.000901: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.000902: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.000903: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.000905: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.000906: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.000908: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.000910: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.000909: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.000911: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.000912: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.000913: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.000915: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.000917: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.000916: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.000918: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.000919: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.000920: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.000921: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.000922: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.000923: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.000925: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.000926: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.000927: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.000928: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.000929: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.000930: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.000931: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.000932: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.000933: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.000935: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.000936: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.000937: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.000938: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.000939: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.000949: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.000948: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.000950: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.000951: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.000952: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.000953: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.000955: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.000957: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.000956: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.000959: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.000958: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.000960: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.000961: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.000962: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.000963: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.000965: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.000966: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.000967: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.000970: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.000968: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.000969: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.000972: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.000971: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.000973: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.000975: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.000978: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.000976: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.000977: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.000980: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.000979: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.000981: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.000982: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.000983: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.000987: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.000988: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.000985: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.000989: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.000995: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.000993: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.000996: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.000997: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.000990: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.000998: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.000999: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.001201: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.001202: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.001203: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.001205: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.001206: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.001208: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.001207: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.001209: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.001211: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.001210: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.001212: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.001213: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.001215: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.001216: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.001217: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.001218: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.001219: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.001220: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.001222: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.001221: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.001223: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.001225: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.001226: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.001227: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.001228: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.001229: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.001230: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.001231: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.001232: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.001233: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.001234: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.001237: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.001236: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.001238: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.001239: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.001246: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.001248: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.001255: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.001256: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.001257: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.001258: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.001259: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.001266: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.001260: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.001268: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.001267: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.001269: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.001277: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.001270: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.001280: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.001279: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.001278: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.001282: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.001283: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.001285: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.001286: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.001287: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.001288: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.001289: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.001296: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.001298: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.001300: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.001299: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.001301: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.001306: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.001308: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.001309: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.001311: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.001313: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.001312: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.001314: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.001316: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.001317: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.001319: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.001318: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.001322: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.001325: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.001324: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.001323: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.001326: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.001328: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.001330: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.001331: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.001332: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.001333: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.001335: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.001336: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.001337: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.001338: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.001339: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.001356: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.001359: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.001358: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.001360: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.001365: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.001366: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.001367: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.001368: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.001369: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.001373: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.001376: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.001379: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.001378: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.001381: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.001382: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.001380: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.001386: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.001387: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.001388: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.001389: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.001391: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.001390: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.001393: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.001395: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.001396: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.001399: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.001400: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.001696: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.001872: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.001896: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.001914: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.001965: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.002001: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.001979: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.002002: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.002003: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.002004: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.002006: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.002005: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.002007: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.002008: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.002009: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.002010: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.002012: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.002011: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.002013: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.002015: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.002014: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.002016: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.002017: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.002019: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.002018: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.002021: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.002020: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.002022: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.002023: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.002024: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.002025: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.002026: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.002027: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.002028: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.002031: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.002029: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.002030: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.002032: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.002033: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.002034: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.002037: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.002035: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.002036: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.002038: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.002039: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.002040: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.002041: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.002042: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.002043: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.002044: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.002045: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.002046: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.002047: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.002048: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.002049: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.002051: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.002052: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.002050: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.002053: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.002054: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.002055: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.002056: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.002057: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.002058: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.002059: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.002060: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR factor sz.002061: baostock 10001011: 黑名单用户，请与管理员联系
+[a_share] ERROR deadline during factor refresh
+[a_share_min] 08:15:07 20 chunks for 20 codes, through 2026-12-04
+[a_share_min] ERROR ('sz.002463', '2026-11-29', '2026-12-04'): baostock 10001011: 黑名单用户，请与管理员联系
+[a_share_min] ERROR ('sh.588000', '2026-11-29', '2026-12-04'): baostock 10001011: 黑名单用户，请与管理员联系
+[a_share_min] ERROR ('sh.601138', '2026-11-29', '2026-12-04'): baostock 10001011: 黑名单用户，请与管理员联系
+[a_share_min] ERROR ('sh.512480', '2026-11-29', '2026-12-04'): baostock 10001011: 黑名单用户，请与管理员联系
+[a_share_min] ERROR ('sz.300308', '2026-11-29', '2026-12-04'): baostock 10001011: 黑名单用户，请与管理员联系
+[a_share_min] ERROR ('sh.512760', '2026-11-29', '2026-12-04'): baostock 10001011: 黑名单用户，请与管理员联系
+[a_share_min] ERROR ('sz.300502', '2026-11-29', '2026-12-04'): baostock 10001011: 黑名单用户，请与管理员联系
+[a_share_min] ERROR ('sz.300476', '2026-11-29', '2026-12-04'): baostock 10001011: 黑名单用户，请与管理员联系
+[a_share_min] ERROR ('sz.300394', '2026-11-29', '2026-12-04'): baostock 10001011: 黑名单用户，请与管理员联系
+[a_share_min] ERROR ('sz.002916', '2026-11-29', '2026-12-04'): baostock 10001011: 黑名单用户，请与管理员联系
+[a_share_min] ERROR ('sz.002475', '2026-11-29', '2026-12-04'): baostock 10001011: 黑名单用户，请与管理员联系
+[a_share_min] ERROR ('sz.000063', '2026-11-29', '2026-12-04'): baostock 10001011: 黑名单用户，请与管理员联系
+[a_share_min] ERROR ('sz.002371', '2026-11-29', '2026-12-04'): baostock 10001011: 黑名单用户，请与管理员联系
+[a_share_min] ERROR ('sh.603986', '2026-11-29', '2026-12-04'): baostock 10001011: 黑名单用户，请与管理员联系
+[a_share_min] ERROR ('sh.688256', '2026-11-29', '2026-12-04'): baostock 10001011: 黑名单用户，请与管理员联系
+[a_share_min] ERROR ('sh.688981', '2026-11-29', '2026-12-04'): baostock 10001011: 黑名单用户，请与管理员联系
+[a_share_min] ERROR ('sh.688012', '2026-11-29', '2026-12-04'): baostock 10001011: 黑名单用户，请与管理员联系
+[a_share_min] ERROR ('sh.688041', '2026-11-29', '2026-12-04'): baostock 10001011: 黑名单用户，请与管理员联系
+[a_share_min] ERROR ('sz.002156', '2026-11-29', '2026-12-04'): baostock 10001011: 黑名单用户，请与管理员联系
+[a_share_min] ERROR ('sh.600584', '2026-11-29', '2026-12-04'): baostock 10001011: 黑名单用户，请与管理员联系
+[a_share_min] 08:26:51 20/20 chunks, 0 rows, 35.2s/chunk
+{"us_universe": [true, 0], "binance": [true, 0], "us": [true, 0], "a_share": [true, 271], "dukascopy": [false, 37], "binance_extra": [true, 0], "a_share_min": [true, 20]}
