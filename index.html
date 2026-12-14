@@ -144,6 +144,18 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px s
 .field label { font-size: 12px; color: var(--muted); }
 .field input, .field select { width: 100%; border: 1px solid var(--line); border-radius: 7px; background: var(--bg); color: var(--ink); padding: 7px 9px; font-family: var(--font-num); font-size: 16px; font-variant-numeric: tabular-nums; min-width: 0; }
 .field.full { grid-column: 1 / -1; }
+.aud { padding: 4px 14px 12px; display: grid; gap: 0; }
+.aud > p { margin: 4px 0 8px; font-size: 13px; line-height: 1.55; }
+.aud-r { border-top: 1px solid var(--line); padding: 9px 0; display: grid; gap: 3px; font-size: 13px; line-height: 1.5; }
+.aud-r .h { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+.aud-r .h b { font-weight: 600; }
+.aud-r .tag { font-size: 12px; padding: 1px 7px; border-radius: 4px; white-space: nowrap; background: var(--sunk); color: var(--muted); }
+.aud-r .tag.c { background: var(--warn-soft); color: var(--warn); }
+.aud-r .tag.p { background: var(--bad-soft); color: var(--bad); }
+.aud-r small { color: var(--muted); font-family: var(--font-num); font-size: 11.5px; }
+.aud-r .seg { display: flex; gap: 4px; flex-wrap: wrap; }
+.aud-r .seg i { font-style: normal; font-family: var(--font-num); font-size: 11.5px; padding: 0 5px; border-radius: 3px; background: var(--sunk); }
+.aud-r .seg i.g { color: var(--good); } .aud-r .seg i.r { color: var(--bad); }
 .verdict { border-radius: 8px; padding: 10px 12px; font-size: 13px; display: grid; gap: 2px; }
 .verdict strong { font-size: 14px; }
 .verdict.good { background: var(--good-soft); color: var(--good); }
@@ -1083,6 +1095,10 @@ b.ok { color: var(--good); } b.bad { color: var(--bad); }
   <section class="panel" id="valHead" aria-labelledby="valTitle">
     <div class="panel-h"><h2 id="valTitle">规则体检</h2><span class="sub" id="valSub">正在载入…</span></div>
     <div class="val-big" id="valBig"></div>
+  </section>
+  <section class="panel" id="auditPanel" aria-labelledby="audTitle">
+    <div class="panel-h"><h2 id="audTitle">每条规则的严格体检</h2><span class="sub" id="audSub"></span></div>
+    <div class="aud" id="audBox"><p class="note">载入中…</p></div>
   </section>
   <section class="panel" id="paperRulesPanel" aria-labelledby="prTitle">
     <div class="panel-h"><h2 id="prTitle">模拟仓按规则看：和回测比</h2></div>
@@ -2845,8 +2861,12 @@ function statFor(sym, bull, side) {
 const SAMPLE = { stock_main: "AMD/美光/戴尔近5年", stock_other: "22只大型科技股近5年", stock_nontech: "23只非科技蓝筹近5年", crypto: "7个主流币近5年", commod: "铂金/钯金/铜/天然气近5年",
   XAUUSD: "黄金近5年", XAGUSD: "白银近5年", XPTCMDUSD: "铂金近5年", XPDCMDUSD: "钯金近5年", COPPERCMDUSD: "铜近5年", GASCMDUSD: "天然气近5年" };
 // 回测评级：样本少 / 稳定赚 / 时灵时不灵 / 基本不赚 / 亏
+// 严格体检（research/rule_audit.py，每月重跑）：最近半年是5年里最差的半年 → 暂停，只自动记账
+const pauseKey = (k) => ((((window.JSQ_ENV || {}).rule_audit) || {}).pause || {})[k] || "";
+const pauseOf = (st) => st ? pauseKey(`${st.key}|${st.env.bull ? "bull" : "bear"}|${st.side}`) : "";
 function grade(st) {
   if (!st) return "none";
+  if (pauseOf(st)) return "paused";
   const s = st.s;
   if (s.n < (st.key.startsWith("sym_") ? 60 : 100)) return "few";
   if (s.avg >= 0.08) return st.key.startsWith("sym_") ? "few" : Math.min(s.h1, s.h2) >= 0.03 ? "edge" : "unstable";   // 单只股票的好成绩不延续（72只前后一年对比），不当依据
@@ -3166,11 +3186,13 @@ function symState(sym) {
   const key = statKey(sym), f = (x) => fmt(x, X.dp), envW = env.lbl || (env.w50 ? (env.bull ? "比特币在50日线上方" : "比特币在50日线下方") : env.bull ? "牛市" : "熊市");
   if (key === "stock_main" && (!env.bull || ndxDipped())) {
     const d = VOL[sym] ? dipState(sym, { dp: X.dp, last: X.last }, env.bull ? "bull" : "bear") : null;
+    if (!env.bull && pauseKey("stock_main|bear|dip")) return Object.assign(base, { tier: 4, short: "暂停：" + pauseKey("stock_main|bear|dip") });
     if (!env.bull) return d ? Object.assign(base, { tier: d.tier, short: d.short, kind: "dip", lv: d.lv, ldir: d.ldir }) : Object.assign(base, { tier: 9, short: "载入中…" });
     if (d && d.tier <= 1) return Object.assign(base, { tier: d.tier, short: d.short, kind: "dip", lv: d.lv, ldir: d.ldir });
   }
   const stL = statFor(sym, env.bull, "long"), stS = statFor(sym, env.bull, "short"), gL = grade(stL), gS = grade(stS);
   const side = OKG(gL) ? 1 : OKG(gS) ? -1 : 0;
+  if (!side && (gL === "paused" || gS === "paused")) return Object.assign(base, { tier: 4, short: "暂停：" + (pauseOf(stL) || pauseOf(stS)) });
   if (!side) {
     const why = gL === "none" && gS === "none" ? "还没验证过，不做" : (gL === "few" || gS === "few") && !["lose", "flat"].includes(gL) ? `现在是${envW}，历史上这种情况太少，算不准` : `现在是${envW}，历史上这时候做多做空都不赚`;
     const dm = DMA[sym], lv = dm && (env.m50 ? dm.ma50 : dm.ma200), ln = env.m50 ? "50日线" : "200日线", w200 = dm && U.groupOfSym(sym) === "metal" && !env.bull && isFinite(lv) ? `；要等收盘站上${ln} ${f(lv)}（还差 ${pabs(lv / X.last - 1)}）才开始找做多` : "";
@@ -3871,6 +3893,9 @@ function renderCard(force) {
   else if (gL === "none" && gS === "none") {
     dir = "还没验证过，不做"; cls = "flat"; side = 0; noPlan = "还没验证过，所以不给进场价。";
     why = `大方向：${env.what}。${leanTxt}。<b>这个品种还没用历史数据验证过</b>，下面的指标只是描述现在的样子，不能当开单依据。`;
+  } else if ((gL === "paused" || gS === "paused") && !ok(gL) && !ok(gS)) {
+    dir = "暂停（只记账）"; cls = "flat"; side = 0; noPlan = "这条规则体检报警，暂停，不给进场价。";
+    why = `${env.what}，按${envWord}对待。<b>暂停</b>：${pauseOf(stL) || pauseOf(stS)}。`;
   } else if (["flat", "lose"].includes(gL) && ["flat", "lose"].includes(gS)) {
     dir = "不做"; cls = "flat"; side = 0; noPlan = "历史上不赚，所以不给进场价。";
     why = `${env.what}，按${envWord}对待。但这类品种在这种环境里，突破做多平均每笔${stL.s.avg > 0 ? "只" : ""}${rTxt(stL.s.avg)}、跌破做空${stS.s.avg > 0 ? "只" : ""}${rTxt(stS.s.avg)}，用这套短线规则做不出优势。`;
@@ -4036,7 +4061,7 @@ function renderBrief() {
     else uDo = `大盘也破了200日线：分批、留现金；纳指跌到 ${fmt(u.stop, 0)}（认错线）就减仓`;
   }
   const v20 = AL && AL.ew_vs20 != null ? AL.ew_vs20 : a.ew_vs_ma20;
-  aDo += v20 == null ? "" : v20 < 0 ? "；小市值组合刹车中（全A等权在20日线下，站回再买）" : "；小市值30只组合拿着（全A等权在20日线上），每月初换";
+  aDo += v20 == null ? "" : "；小市值30只照拿、每月初换（20日线刹车12月重测后不用了）";
   const mt = window.JSQ_MAIN_TOP || (a.top_ind || []);
   const rows = [
     ["A股", `${reg} · ${b}（${Math.round(t)}）`, aDo, reg === "牛市" ? "good" : "warn"],
@@ -4324,7 +4349,7 @@ function judge(h, row, live, isUS, isETF) {
     const lv = [[add1, "第1份"], [add2, "第2份"]].map(([x, nm]) => `${nm} <b>${fp(x)}</b>${p <= x ? "（已到）" : ""}`).join("，");
     const left = Math.max(0, cap - (h.u || 1)), hit = (p <= add1 ? 1 : 0) + (p <= add2 ? 1 : 0);
     const now = left === 0 ? "<b>你已经加满了，再跌也不加</b>" : hit && (h.u || 1) - 1 < hit ? `你现在 ${h.u || 1} 份，<b>已经到了 ${Math.min(hit, left)} 个价位，还没加的现在可以加</b>，再跌也最多到3份` : `你现在 ${h.u || 1} 份，还能加 ${left} 份`;
-    o.lines.push(`<b>跌了加不加</b>：大家一起跌的这种，跌到一年高点的63%、56%各加1份：${lv}。${now}。`);
+    o.lines.push(`<b>跌了加不加</b>：大家一起跌的这种，跌到一年高点的63%、56%各加1份：${lv}。${now}。` + (isUS || isETF ? "" : `<small class="note">12月按严格口径重测过（第二天开盘买、扣费、2016年起四段）：这种情况加的那份，250天后科技股平均 +23%、比同期买全A等权多约8个点；条件不满足时加，反而比买全A少约4个点。</small>`));
   } else {
     o.lines.push(`<b>跌了加不加</b>：<b>不加</b>。${mktDown === false ? "大盘还在200日线上、只有它跌了30%，" : ""}${self ? "它自己比大盘多跌这么多，" : ""}这种时候"越跌越加"最差的10%要亏掉原来那份的 ${S ? S.aw.replace("−", "") : "八九成"}，加进去的钱等于跟着一起亏。`);
   }
@@ -4727,7 +4752,7 @@ const TRD = [
 const TRD2 = [
   ["二八轮动（沪深300/中证1000每周拿强的）", "年化 −9.7%", "一直拿沪深300 −3.9%"],
   ["行业轮动（每周拿最强3个行业）", "比大盘 −9.4%/年", "追最强行业是亏的"],
-  ["均线刹车（中证1000在20日线上才拿）", "年化 +4.3%、回撤 −21%", "一直拿 −2.5%、回撤 −47%"],
+  ["均线刹车（中证1000在20日线上才拿，12月按第二天开盘成交重测）", "2016年7月起年化 −1.7%、回撤 −41%", "一直只拿一半是 −1.0%、回撤 −32%：刹车不如简单少拿"],
   ["春节红包（节前最后一天买，节后第2天卖）", "11次10次涨，平均 +2.1%", "近5年5次全涨（+1.7%~+4.5%）"],
 ];
 function trdHTML() {
@@ -4756,10 +4781,11 @@ function aList(E) {
   const v20 = (window.JSQ_LIVE_A && window.JSQ_LIVE_A.ew_vs20 != null) ? window.JSQ_LIVE_A.ew_vs20 : E.a.today.ew_vs_ma20;
   const brakeOn = v20 != null && v20 < 0;
   const brake = v20 == null ? "" : lane({ n: "刹车", ns: "全A等权离20日线", x: 50 + Math.max(-0.06, Math.min(0.06, v20)) / 0.06 * 50, cls: brakeOn ? "dn" : "up",
-      lines: [{ x: 50, em: "20日线" }], zones: [{ a: 50, b: 100, cls: "up" }], vb: brakeOn ? "清仓等站回" : "拿着", vs: pc(v20, 1) });
+      lines: [{ x: 50, em: "20日线" }], zones: [{ a: 50, b: 100, cls: "up" }], vb: brakeOn ? "在线下（只作参考）" : "在线上", vs: pc(v20, 1) });
   const small = `<div class="pk-rule"><b>主力：小市值轮动</b><p>成交够的股票里（日均成交3000万以上、非ST、上市满一年），挑总市值最小的30只，等权买，每月第一个交易日换一次（平均换掉一半）。</p>
     <p><b>一直拿</b>：近5年年化 <b>+25%</b>（前后两段 +20%/+30%），同期沪深300 −3.9%、中证1000 −2.5%。但按每天算最大回撤 <b>−48%</b>（2024年1月2日到2月7日，五周跌掉近一半），2017、2018年各亏三成多，2026年到现在 −2.5%。</p>
-    <p><b>带刹车（推荐）</b>：全A等权收盘跌破20日线就清仓，站回来再买。近5年年化 <b>+17.6%</b>，最大回撤降到 <b>−20%</b>（前后两段都在 −20%以内），2021–2026 每年：+11%、+20%、−2%、+18%、+22%、+11%。代价：一年要进出约26次；2016–21 年这样做也只有 +1.6%（大盘股行情里小市值本身不赚）。</p>
+    <p><b>20日线刹车（12月重测后不再推荐）</b>：原来按"全A等权跌破20日线、当天收盘清仓"算，近5年年化 +17.6%、回撤 −20%。按严格口径重测（第二天开盘才换、从2016年7月算起）：刹车平均只拿了56%的时间，和"一直只拿56%的钱"比，年化 <b>+6.0% 对 +7.4%</b>，最大回撤 −39% 对 −43%，每月差 −0.1%（区间 −0.8%~+0.6%），四段两段好两段差；晚一天换就更差（年化 +2.5%、回撤 −50%）。刹车少亏靠的是平均只拿一半，不是躲开了下跌。想少亏，就只用一半的钱拿着，不用天天看20日线。</p>
+    <p class="note" style="color:var(--muted)">原来的说法（留档）：全A等权收盘跌破20日线就清仓，站回来再买。近5年年化 +17.6%，最大回撤降到 <b>−20%</b>（前后两段都在 −20%以内），2021–2026 每年：+11%、+20%、−2%、+18%、+22%、+11%。代价：一年要进出约26次；2016–21 年这样做也只有 +1.6%（大盘股行情里小市值本身不赚）。</p>
     <p>这些票单看大多利润在降、跌得深，赚的是一篮子的平均：只买最小的10只年化只剩 +13%，去掉亏损股反而降到 +18%。要做就30只一起买，用A股资金的一部分。</p></div>
     <div class="pk-lanes">${brake}</div>
     <p class="pk-k">按 ${A.date.slice(5).replace("-", "月")}日收盘的30只（总市值 ${A.small && A.small.cut30 ? A.small.cut30 + "亿" : "—"} 以下）。现在开始也行，按这份买；下次换仓：${nextReb()}，按那天前一个交易日收盘的名单换，没掉出前30的继续拿。</p>
@@ -4778,7 +4804,7 @@ const RULES = [
   ["美股：单只别用均线止损", "名单股买了一直拿120天平均 +32%；跌破50日线就卖只剩 +10%（成长股来回洗得很凶）。整篮子44个月里只有5个月亏钱，全在2021年底见顶前。"],
   ["美股：风险靠大盘线管", "纳指跌破200日线就停止新买；跌到认错线（跌破那天收盘再跌15%）全卖。2021年底那几篮子最多亏32%，就是靠这条线挡长熊。"],
   ["深跌的不抄", "跌了30%以上的高成长股，之后60天平均跑输1.3%。已经套着的：第一波反弹不算反转，回踩不破前低、再涨过反弹高点才算（之后再破低的概率美股从53%降到33%，A股从45%降到28%）。查个股里能看到每只在哪一步。"],
-  ["A股：别做打板、接力、追涨停、追最强行业", "近5年回测每笔都亏（打板 −0.9%、连板接力 −2.5%、涨停次日追 −0.6%、行业轮动每年少赚9%），前后两段都一样。能用的只有：小市值一篮子（带20日线刹车）、冰点分批买、春节前买节后卖。"],
+  ["A股：别做打板、接力、追涨停、追最强行业", "近5年回测每笔都亏（打板 −0.9%、连板接力 −2.5%、涨停次日追 −0.6%、行业轮动每年少赚9%），前后两段都一样。能用的只有：小市值一篮子（用一部分钱，20日线刹车重测后不用）、冰点分批买、春节前买节后卖。"],
   ["A股：小市值一篮子 + 大盘时机", "A股近5年：增速高、股息高基本没用，ROE高、一年涨得多反而每月跑输0.4%~0.7%。最强最稳的是小市值（每月多涨1.3%，三段都成立），其次熊市里买跌得多的、牛市里买增速在加快的。小市值要30只一起拿、每月换，别挑其中几只重仓。"],
 ];
 
@@ -5150,6 +5176,31 @@ function renderValHead(B, L0) {
     `<div class="verdict"><span>${v}</span></div>` + (W.length ? `<div class="verdict warnrow"><span><b class="r">最近半年变差的：</b>${W.map((w) => `${w.k}（${w.n}笔，平均${sgn(w.m, 0)}U；5年里 ${w.g}/${w.t} 个半年是赚的）`).join("、")}。一个半年亏不等于规则失效，但要盯着：规则定下以后这几条的自动记账攒到15笔还是亏的，就先停掉、重新验证。</span></div>` : "");
   const sub = $("valSub"); if (sub) sub.textContent = L && L.data_to ? `记账数据到 ${String(L.data_to).slice(5, 10).replace("-", "月")}日` : "";
 }
+
+// 严格体检：research/rule_audit.py 写进 env_static.json 的 rule_audit（env_pipeline 带进 env.json）
+function renderAudit() {
+  const box = $("audBox"); if (!box) return;
+  const A = (window.JSQ_ENV || {}).rule_audit;
+  if (!window.JSQ_ENV) { document.addEventListener("jsq-env-ready", renderAudit, { once: true }); return; }
+  if (!A) { box.innerHTML = `<p class="note">还没有体检结果。</p>`; return; }
+  const u = (x) => x == null ? "—" : `${x >= 0 ? "+" : "−"}${Math.abs(x).toFixed(1)}U`, P = A.pooled || {};
+  const sub = $("audSub"); if (sub) sub.textContent = `${A.date.slice(5).replace("-", "月")}日 · 回放到 ${A.data_to.slice(5).replace("-", "月")}日`;
+  const nP = Object.keys(A.pause || {}).length;
+  let h = `<p>用和自动记账同一套代码，把每条规则从2021年11月回放到现在（币用币安小时线，金银和AMD/美光/戴尔用正股/现货小时线），每笔按100U开5倍、扣手续费。` +
+    `<b>8条单独看都是"候选"</b>：平均都赚，但单条的区间都碰到0（单条样本还不够证明）。<b>合在一起是显著的</b>：${P.n}笔，平均每笔 ${u(P.mean)}（区间 ${u(P.lo)} ~ ${u(P.hi)}）。` +
+    `所以做法是：没报警的规则一起照做、不挑单；${nP ? `<b class="r">最近半年是5年里最差的那几条先停</b>，只自动记账，每月重跑，恢复了再做。` : "现在没有报警的规则。"}</p>`;
+  const segN = ["21-22", "23", "24", "25起"];
+  for (const r of A.rows) {
+    const al = r.alarm, tag = al ? `<span class="tag p">暂停</span>` : `<span class="tag c">${r.verdict}</span>`;
+    const seg = ["2021-11~2022", "2023", "2024", "2025~"].map((k) => (r.seg || {})[k] || [null, 0]).map((v, i) => `<i class="${v[0] == null ? "" : v[0] > 0 ? "g" : "r"}">${segN[i]} ${v[0] == null ? "—" : u(v[0])}</i>`).join("");
+    h += `<div class="aud-r"><div class="h"><b>${String(r.rule).replace(/[&<>"]/g, "")}</b>${tag}</div>` +
+      `<span>平均每笔 <b>${u(r.mean)}</b>（区间 ${u(r.lo)} ~ ${u(r.hi)}，${r.n}笔，赚的 ${Math.round(r.win * 100)}%）</span>` + (r.plc != null ? `<span>同样环境里随便进场、同样止损：平均每笔 ${u(r.plc)}（抽20次，规则${r.beat >= 0.9 ? "每次都比它好" : "不一定比它好"}）${r.top5 != null && r.top5 > 0.75 ? `；<b class="r">最赚的5笔占了合计的 ${Math.round(r.top5 * 100)}%</b>，靠少数大单` : ""}</span>` : (r.top5 != null && r.top5 > 0.75 ? `<span><b class="r">最赚的5笔占了合计的 ${Math.round(r.top5 * 100)}%</b>，靠少数大单</span>` : "")) +
+      `<div class="seg">${seg}</div>` +
+      `<small>最近半年 ${r.half >= 0 ? "+" : "−"}${Math.abs(r.half)}U · 5年里最差的半年 ${r.half_worst >= 0 ? "+" : "−"}${Math.abs(r.half_worst)}U${al ? " → 比以前任何半年都差，先停" : ""}</small></div>`;
+  }
+  box.innerHTML = h;
+}
+document.addEventListener("DOMContentLoaded", renderAudit); if (document.readyState !== "loading") setTimeout(renderAudit, 0);
 
 // 模拟账户：把过去5年每个月的真实合计打乱重排，模拟几百种未来
 const MC = { m: 12, paths: null, key: "", anim: 0 };
