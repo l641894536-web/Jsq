@@ -16,7 +16,8 @@ A_INDICES = {
 A_MIN_START = "2021-01-01"
 A_MIN_CODES = ["sz.002463", "sh.601138", "sh.512760", "sh.512480", "sh.588000",          # 沪电股份 工业富联 半导体ETF(国泰/国联安) 科创50ETF
                "sz.300308", "sz.300502", "sz.300476", "sz.300394", "sz.002916", "sz.002475", "sz.000063",
-               "sh.603986", "sz.002371", "sh.688981", "sh.688256", "sh.688012", "sh.688041", "sz.002156", "sh.600584"]
+               "sh.603986", "sz.002371", "sh.688981", "sh.688256", "sh.688012", "sh.688041", "sz.002156", "sh.600584",
+               "sz.159659"]                                                                     # 招商纳斯达克100ETF（用户持仓，2026-12）
 A_SMOKE_CODES = ["sh.600519", "sz.000001", "sh.688981", "sz.300750", "sz.002415",
                  "sh.600570", "sz.300059", "sh.601138", "sz.000725", "sh.603501"]
 
@@ -41,7 +42,9 @@ US_EXTRA_STOCKS = ["MSTR", "COIN", "HOOD", "CRCL", "TSM", "ASML", "BABA", "PDD",
                    "512480.SS", "588000.SS", "159995.SZ", "159801.SZ", "515050.SS", "515880.SS", "512720.SS",
                    "515000.SS", "159939.SZ", "515980.SS", "159819.SZ", "512330.SS", "159807.SZ", "512980.SS",
                    # 黄金的宏观对照（research/gold_macro_bt.py）：TIP=通胀保值债ETF（实际利率的代理，涨=实际利率降）、美元指数
-                   "TIP", "DX-Y.NYB"]
+                   "TIP", "DX-Y.NYB",
+                   # 用户持仓：招商纳斯达克100ETF
+                   "159659.SZ"]
 # Long daily history (back to 1985 or listing) for indices, index ETFs, metals and a few stocks,
 # so environment research covers 2000-02 and 2008. Everything else starts at US_START.
 US_LONG_START = "1985-01-01"
