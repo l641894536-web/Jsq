@@ -281,6 +281,31 @@ function renderValHead(B, L0) {
   const sub = $("valSub"); if (sub) sub.textContent = L && L.data_to ? `记账数据到 ${String(L.data_to).slice(5, 10).replace("-", "月")}日` : "";
 }
 
+// 严格体检：research/rule_audit.py 写进 env_static.json 的 rule_audit（env_pipeline 带进 env.json）
+function renderAudit() {
+  const box = $("audBox"); if (!box) return;
+  const A = (window.JSQ_ENV || {}).rule_audit;
+  if (!window.JSQ_ENV) { document.addEventListener("jsq-env-ready", renderAudit, { once: true }); return; }
+  if (!A) { box.innerHTML = `<p class="note">还没有体检结果。</p>`; return; }
+  const u = (x) => x == null ? "—" : `${x >= 0 ? "+" : "−"}${Math.abs(x).toFixed(1)}U`, P = A.pooled || {};
+  const sub = $("audSub"); if (sub) sub.textContent = `${A.date.slice(5).replace("-", "月")}日 · 回放到 ${A.data_to.slice(5).replace("-", "月")}日`;
+  const nP = Object.keys(A.pause || {}).length;
+  let h = `<p>用和自动记账同一套代码，把每条规则从2021年11月回放到现在（币用币安小时线，金银和AMD/美光/戴尔用正股/现货小时线），每笔按100U开5倍、扣手续费。` +
+    `<b>8条单独看都是"候选"</b>：平均都赚，但单条的区间都碰到0（单条样本还不够证明）。<b>合在一起是显著的</b>：${P.n}笔，平均每笔 ${u(P.mean)}（区间 ${u(P.lo)} ~ ${u(P.hi)}）。` +
+    `所以做法是：没报警的规则一起照做、不挑单；${nP ? `<b class="r">最近半年是5年里最差的那几条先停</b>，只自动记账，每月重跑，恢复了再做。` : "现在没有报警的规则。"}</p>`;
+  const segN = ["21-22", "23", "24", "25起"];
+  for (const r of A.rows) {
+    const al = r.alarm, tag = al ? `<span class="tag p">暂停</span>` : `<span class="tag c">${r.verdict}</span>`;
+    const seg = ["2021-11~2022", "2023", "2024", "2025~"].map((k) => (r.seg || {})[k] || [null, 0]).map((v, i) => `<i class="${v[0] == null ? "" : v[0] > 0 ? "g" : "r"}">${segN[i]} ${v[0] == null ? "—" : u(v[0])}</i>`).join("");
+    h += `<div class="aud-r"><div class="h"><b>${String(r.rule).replace(/[&<>"]/g, "")}</b>${tag}</div>` +
+      `<span>平均每笔 <b>${u(r.mean)}</b>（区间 ${u(r.lo)} ~ ${u(r.hi)}，${r.n}笔，赚的 ${Math.round(r.win * 100)}%）</span>` + (r.plc != null ? `<span>同样环境里随便进场、同样止损：平均每笔 ${u(r.plc)}（抽20次，规则${r.beat >= 0.9 ? "每次都比它好" : "不一定比它好"}）${r.top5 != null && r.top5 > 0.75 ? `；<b class="r">最赚的5笔占了合计的 ${Math.round(r.top5 * 100)}%</b>，靠少数大单` : ""}</span>` : (r.top5 != null && r.top5 > 0.75 ? `<span><b class="r">最赚的5笔占了合计的 ${Math.round(r.top5 * 100)}%</b>，靠少数大单</span>` : "")) +
+      `<div class="seg">${seg}</div>` +
+      `<small>最近半年 ${r.half >= 0 ? "+" : "−"}${Math.abs(r.half)}U · 5年里最差的半年 ${r.half_worst >= 0 ? "+" : "−"}${Math.abs(r.half_worst)}U${al ? " → 比以前任何半年都差，先停" : ""}</small></div>`;
+  }
+  box.innerHTML = h;
+}
+document.addEventListener("DOMContentLoaded", renderAudit); if (document.readyState !== "loading") setTimeout(renderAudit, 0);
+
 // 模拟账户：把过去5年每个月的真实合计打乱重排，模拟几百种未来
 const MC = { m: 12, paths: null, key: "", anim: 0 };
 function mcSim(B, M) {

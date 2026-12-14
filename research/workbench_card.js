@@ -226,8 +226,12 @@ function statFor(sym, bull, side) {
 const SAMPLE = { stock_main: "AMD/美光/戴尔近5年", stock_other: "22只大型科技股近5年", stock_nontech: "23只非科技蓝筹近5年", crypto: "7个主流币近5年", commod: "铂金/钯金/铜/天然气近5年",
   XAUUSD: "黄金近5年", XAGUSD: "白银近5年", XPTCMDUSD: "铂金近5年", XPDCMDUSD: "钯金近5年", COPPERCMDUSD: "铜近5年", GASCMDUSD: "天然气近5年" };
 // 回测评级：样本少 / 稳定赚 / 时灵时不灵 / 基本不赚 / 亏
+// 严格体检（research/rule_audit.py，每月重跑）：最近半年是5年里最差的半年 → 暂停，只自动记账
+const pauseKey = (k) => ((((window.JSQ_ENV || {}).rule_audit) || {}).pause || {})[k] || "";
+const pauseOf = (st) => st ? pauseKey(`${st.key}|${st.env.bull ? "bull" : "bear"}|${st.side}`) : "";
 function grade(st) {
   if (!st) return "none";
+  if (pauseOf(st)) return "paused";
   const s = st.s;
   if (s.n < (st.key.startsWith("sym_") ? 60 : 100)) return "few";
   if (s.avg >= 0.08) return st.key.startsWith("sym_") ? "few" : Math.min(s.h1, s.h2) >= 0.03 ? "edge" : "unstable";   // 单只股票的好成绩不延续（72只前后一年对比），不当依据
@@ -547,11 +551,13 @@ function symState(sym) {
   const key = statKey(sym), f = (x) => fmt(x, X.dp), envW = env.lbl || (env.w50 ? (env.bull ? "比特币在50日线上方" : "比特币在50日线下方") : env.bull ? "牛市" : "熊市");
   if (key === "stock_main" && (!env.bull || ndxDipped())) {
     const d = VOL[sym] ? dipState(sym, { dp: X.dp, last: X.last }, env.bull ? "bull" : "bear") : null;
+    if (!env.bull && pauseKey("stock_main|bear|dip")) return Object.assign(base, { tier: 4, short: "暂停：" + pauseKey("stock_main|bear|dip") });
     if (!env.bull) return d ? Object.assign(base, { tier: d.tier, short: d.short, kind: "dip", lv: d.lv, ldir: d.ldir }) : Object.assign(base, { tier: 9, short: "载入中…" });
     if (d && d.tier <= 1) return Object.assign(base, { tier: d.tier, short: d.short, kind: "dip", lv: d.lv, ldir: d.ldir });
   }
   const stL = statFor(sym, env.bull, "long"), stS = statFor(sym, env.bull, "short"), gL = grade(stL), gS = grade(stS);
   const side = OKG(gL) ? 1 : OKG(gS) ? -1 : 0;
+  if (!side && (gL === "paused" || gS === "paused")) return Object.assign(base, { tier: 4, short: "暂停：" + (pauseOf(stL) || pauseOf(stS)) });
   if (!side) {
     const why = gL === "none" && gS === "none" ? "还没验证过，不做" : (gL === "few" || gS === "few") && !["lose", "flat"].includes(gL) ? `现在是${envW}，历史上这种情况太少，算不准` : `现在是${envW}，历史上这时候做多做空都不赚`;
     const dm = DMA[sym], lv = dm && (env.m50 ? dm.ma50 : dm.ma200), ln = env.m50 ? "50日线" : "200日线", w200 = dm && U.groupOfSym(sym) === "metal" && !env.bull && isFinite(lv) ? `；要等收盘站上${ln} ${f(lv)}（还差 ${pabs(lv / X.last - 1)}）才开始找做多` : "";
@@ -1252,6 +1258,9 @@ function renderCard(force) {
   else if (gL === "none" && gS === "none") {
     dir = "还没验证过，不做"; cls = "flat"; side = 0; noPlan = "还没验证过，所以不给进场价。";
     why = `大方向：${env.what}。${leanTxt}。<b>这个品种还没用历史数据验证过</b>，下面的指标只是描述现在的样子，不能当开单依据。`;
+  } else if ((gL === "paused" || gS === "paused") && !ok(gL) && !ok(gS)) {
+    dir = "暂停（只记账）"; cls = "flat"; side = 0; noPlan = "这条规则体检报警，暂停，不给进场价。";
+    why = `${env.what}，按${envWord}对待。<b>暂停</b>：${pauseOf(stL) || pauseOf(stS)}。`;
   } else if (["flat", "lose"].includes(gL) && ["flat", "lose"].includes(gS)) {
     dir = "不做"; cls = "flat"; side = 0; noPlan = "历史上不赚，所以不给进场价。";
     why = `${env.what}，按${envWord}对待。但这类品种在这种环境里，突破做多平均每笔${stL.s.avg > 0 ? "只" : ""}${rTxt(stL.s.avg)}、跌破做空${stS.s.avg > 0 ? "只" : ""}${rTxt(stS.s.avg)}，用这套短线规则做不出优势。`;
@@ -1417,7 +1426,7 @@ function renderBrief() {
     else uDo = `大盘也破了200日线：分批、留现金；纳指跌到 ${fmt(u.stop, 0)}（认错线）就减仓`;
   }
   const v20 = AL && AL.ew_vs20 != null ? AL.ew_vs20 : a.ew_vs_ma20;
-  aDo += v20 == null ? "" : v20 < 0 ? "；小市值组合刹车中（全A等权在20日线下，站回再买）" : "；小市值30只组合拿着（全A等权在20日线上），每月初换";
+  aDo += v20 == null ? "" : "；小市值30只照拿、每月初换（20日线刹车12月重测后不用了）";
   const mt = window.JSQ_MAIN_TOP || (a.top_ind || []);
   const rows = [
     ["A股", `${reg} · ${b}（${Math.round(t)}）`, aDo, reg === "牛市" ? "good" : "warn"],

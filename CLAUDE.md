@@ -108,6 +108,18 @@ Local pandas has no pyarrow, so storage is CSV + xz, monthly partitions (`<datas
   转折幅度逐日因果计算（5×之前250日日收益标准差，限制12%~22%）；收盘反向走够幅度才"已确认"，否则"候选"。三种价位分开叫：算法确认价 / 局部结构参考价 / 中期压力位。
 - 黄金宏观对照（2026-11-17）：research/gold_macro_bt.py——美元指数/10年美债利率/TIP 在各自50日线上下，对黄金之后20/60天和日线做法的影响；结论：同日反向关系存在，但当信号或过滤条件都没有稳定增益。US_EXTRA_STOCKS 加了 TIP、DX-Y.NYB。
 - 美国大数据日研究 research/event_bt.py（CPI/非农/议息日期写死在脚本里，来自美联储和 BLS 官网存档）：结论在 env_static findings，页面"本周大事"提醒还没做。
+- 严格体检（2026-12-14，research/rule_audit.py）：首页8条合约规则用 pages/ledger.py 同一套函数从2021-11回放（币=币安1h，金银=Dukascopy现货1h，AMD/美光/戴尔=Dukascopy正股交易时段），
+  判定标准写在脚本开头（可靠/候选/不用；周聚合 NW+块自助取宽、四段、同环境随机进场20次）。结果：单条都是候选，合起来显著（每笔+3.0U）。
+  机械报警：最近183天回放合计 < 以前任何一个半年（月末滚动）→ 暂停。`python3 research/rule_audit.py --static <gh-pages>/env_static.json` 写 `rule_audit`
+  （rows/pause/pooled），env_pipeline 原样带进 env.json；页面 `grade()` 遇到 `rule_audit.pause["<statKey>|bull/bear|long/short"]`（回调企稳用 `stock_main|bear|dip`）
+  返回 "paused" → 不进"可以做"、结论卡写"暂停（只记账）"；验证页"每条规则的严格体检"（`renderAudit`，在 workbench_viz.js）。ledger.py 照常记所有规则。
+  **每月重跑一次**（不再是历史最差就自动恢复）。2026-12-14 暂停：AMD/美光/戴尔牛市突破+技术面翻多、白银50日线上突破。
+- 均线刹车严格重测（research/ma_brake_strict.py 指数自身、research/ashare_brake_small_strict.py 小市值30只）：第二天开盘换、对照"一直只拿同样比例"，都没优势 → 页面不再推荐刹车
+  （ashare_brake_small_strict 依赖 /home/claude/bt/_factors.pkl、_strategy.pkl、_asent.pkl：先跑 ashare_factor_bt.py（要 fund 分支克隆在 /home/claude/fund）、
+  用 world('2015-01-01')["s"] 存 _asent.pkl、再跑 ashare_strategy_bt.py）。
+- 被套加仓条件严格重测（research/ashare_add_strict.py）：条件满足时加的那份比不满足时同月多赚10~12个点，科技池四段都正 → 规矩不变，holdjs 加了一句。
+- 外盘→A股开盘（research/overnight_open_bt.py）和"涨了卖、跌破卖价才买回"（research/stuck_swing_bt.py）：都不赚，没做成规则。sz.159659（纳指100ETF，用户持仓）已加进 A_MIN_CODES 和 US_EXTRA_STOCKS。
+- 同步源文件：index.html 里内联的 workbench_card.js（第6个 <script>，无 id）、vizjs、picksjs、holdjs 改了要把源文件也改成一样（按前300字符对上块，再整体覆盖）。
 - 模拟仓（今天页 `renderPaper`，2026-11-13）：以 ledger.json 为准，页面用实时小时线把没平的单子往前推（`sigEngine` 的 trace 带出场价/原因），
   记账数据之后新出的信号先记成"今天的"；和 ledger.py 逐笔对过（同一时间、同一原因、U 差 <0.6）。ledger.json 另有 `replay30`（最近30天回放，不算验证）。
   验证页"模拟仓按规则看"（`renderPaperRules`）拿已平单和这条规则5年回测平均比。我的持仓每笔下面有止损拉杆（`initStopBars`），拖动/输入实时分析，松手才存。
