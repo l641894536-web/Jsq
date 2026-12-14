@@ -35,7 +35,7 @@ US_EXTRA_STOCKS = ["MSTR", "COIN", "HOOD", "CRCL", "TSM", "ASML", "BABA", "PDD",
                    # Nasdaq-100 members not in the S&P 500
                    "AZN", "CCEP", "TEAM", "GFS", "ZS", "MDB", "MRVL", "TRI",
                    # underlyings of the Asian stock perps, their indices and FX (for after-close deviation research)
-                   "005930.KS", "000660.KS", "0700.HK", "^KS11", "^HSI", "^N225", "KRW=X", "HKD=X", "EWY",
+                   "005930.KS", "000660.KS", "0700.HK", "^KS11", "^HSI", "^N225", "KRW=X", "HKD=X", "CNY=X", "EWY",
                    # 国泰半导体ETF（baostock 没有 ETF 时用 Yahoo 的日线/小时线）
                    "512760.SS",
                    # A股科技类ETF（research/ashare_top6_bt.py 单独检验"高于60日线40%卖半"用；上市较早的）
