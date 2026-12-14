@@ -89,7 +89,7 @@ def report(name, t, plc=None, live=None):
         p = np.array([x for x in plc if np.isfinite(x)])
         print(f"   随机进场对照（同环境、同出场，20次）：平均每笔 {pct(p.mean())}（{pct(p.min())} ~ {pct(p.max())}）；真实规则高于其中 {beat:.0%}")
     if live is not None and len(live):
-        lv = live.u.sum(); days = (pd.Timestamp("2026-12-12", tz="UTC") - pd.Timestamp("2026-11-10", tz="UTC")).days
+        lv = live.u.sum(); days = max(7, (pd.to_datetime(live.t_out if "t_out" in live else live.t_in, utc=True).max() - pd.Timestamp("2026-11-10", tz="UTC")).days)
         roll = t.set_index("ts").u.rolling(f"{days}D").sum(); q = (roll < lv).mean()
         print(f"   冻结以来记账：{len(live)} 笔已平，合计 {lv:+.0f}U → 历史上任意{days}天合计里排在第 {q:.0%} 百分位")
     print(f"   判定：{verdict}")
@@ -101,7 +101,7 @@ def report(name, t, plc=None, live=None):
 
 def live_trades(rule, syms):
     try:
-        L = json.load(open("/home/claude/site/ledger.json"))
+        L = json.load(open(os.environ.get("LEDGER", "/home/claude/site/ledger.json")))
         x = pd.DataFrame([t for t in L["trades"] if t["rule"] == rule and t["sym"] in syms and t["status"] == "已平"])
         return x
     except Exception:

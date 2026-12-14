@@ -114,10 +114,12 @@ Local pandas has no pyarrow, so storage is CSV + xz, monthly partitions (`<datas
   （rows/pause/pooled），env_pipeline 原样带进 env.json；页面 `grade()` 遇到 `rule_audit.pause["<statKey>|bull/bear|long/short"]`（回调企稳用 `stock_main|bear|dip`）
   返回 "paused" → 不进"可以做"、结论卡写"暂停（只记账）"；验证页"每条规则的严格体检"（`renderAudit`，在 workbench_viz.js）。ledger.py 照常记所有规则。
   **每月重跑一次**（不再是历史最差就自动恢复）。2026-12-14 暂停：AMD/美光/戴尔牛市突破+技术面翻多、白银50日线上突破。
+  现在是手动重跑（研究会话里跑）；自动按月跑的 GitHub workflow 草稿没提交，要用户同意才加。记账文件路径用环境变量 LEDGER。
 - 均线刹车严格重测（research/ma_brake_strict.py 指数自身、research/ashare_brake_small_strict.py 小市值30只）：第二天开盘换、对照"一直只拿同样比例"，都没优势 → 页面不再推荐刹车
   （ashare_brake_small_strict 依赖 /home/claude/bt/_factors.pkl、_strategy.pkl、_asent.pkl：先跑 ashare_factor_bt.py（要 fund 分支克隆在 /home/claude/fund）、
   用 world('2015-01-01')["s"] 存 _asent.pkl、再跑 ashare_strategy_bt.py）。
 - 被套加仓条件严格重测（research/ashare_add_strict.py）：条件满足时加的那份比不满足时同月多赚10~12个点，科技池四段都正 → 规矩不变，holdjs 加了一句。
+- 持仓从现在起（research/holding_state_bt.py）：深跌科技股在全A等权200日线下时一年平均跑赢全A（+10%），自己多跌20%以上的那种 +5.5% 不显著；增速高没额外帮助。159659 溢价用 159659/上一个QQQ收盘 比过去一年中位数估（CNY=X 2026-12-14 加进 Yahoo 列表，之后可扣汇率）。
 - 外盘→A股开盘（research/overnight_open_bt.py）和"涨了卖、跌破卖价才买回"（research/stuck_swing_bt.py）：都不赚，没做成规则。sz.159659（纳指100ETF，用户持仓）已加进 A_MIN_CODES 和 US_EXTRA_STOCKS。
 - 同步源文件：index.html 里内联的 workbench_card.js（第6个 <script>，无 id）、vizjs、picksjs、holdjs 改了要把源文件也改成一样（按前300字符对上块，再整体覆盖）。
 - 模拟仓（今天页 `renderPaper`，2026-11-13）：以 ledger.json 为准，页面用实时小时线把没平的单子往前推（`sigEngine` 的 trace 带出场价/原因），
