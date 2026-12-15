@@ -3310,14 +3310,13 @@ if (document.readyState !== "loading") { renderEvents(); setInterval(renderEvent
 
 function renderTodo() {
   const el = $("todoList"); if (!el) return;
-  const it = [], HELD = {}; for (const p of allPos()) { const g = U.groupOfSym(p.sym); HELD[g] = (HELD[g] || 0) + 1; }
-  const CAPS = { crypto: 4, stock: 3, metal: 2 }, GNM = { crypto: "币", stock: "股票", metal: "金银" };
+  const it = [];
   for (const [sym, p] of Object.entries(POSPLAN)) if (p.act && (p.cls !== "flat" || /平掉/.test(p.act)) && !/不动/.test(p.act))
     it.push({ k: p.cls === "bad" ? 0 : /平掉/.test(p.act) ? 1 : 2, sym, c: p.cls === "bad" ? "bad" : p.cls === "ok" ? "ok" : "warn", h: `持仓 · ${p.name} ${p.side === 1 ? "多单" : "空单"}`, b: p.act, pos: true });
   for (const r of SCANROWS) {
     if (r.tier === 0) {
-      const held = numv(loadPos(r.sym).E) > 0, g = U.groupOfSym(r.sym), full = !held && (HELD[g] || 0) >= (CAPS[g] || 99);
-      it.push({ k: held || full ? 4 : 3, sym: r.sym, c: held || full ? "wait" : "go", h: `${held ? "已有仓位" : full ? "到上限了" : "可以做"} · ${r.name}`, b: r.short + (held ? "（已经有仓位，不重复开）" : full ? `（${GNM[g]}已经拿了 ${HELD[g]} 个，先不开）` : "") });
+      const held = numv(loadPos(r.sym).E) > 0, fr = riskFull(held), full = fr != null;
+      it.push({ k: held || full ? 4 : 3, sym: r.sym, c: held || full ? "wait" : "go", h: `${held ? "已有仓位" : full ? "到总额度了" : "可以做"} · ${r.name}`, b: r.short + (held ? "（已经有仓位，不重复开）" : full ? `（手上的单子一起打到止损已经要亏 ${fr.toFixed(0)}U，再开就超过本金的6%，这个先不开）` : "") });
     } else if (r.tier === 1 && r.b && r.b.crossed) it.push({ k: 5, sym: r.sym, c: "wait", h: `等收盘确认 · ${r.name}`, b: r.short });
   }
   it.sort((a, b) => a.k - b.k);
@@ -3337,16 +3336,14 @@ function renderScan() {
   const rows = scanSyms().map(symState), E = window.JSQ_ENV || {}, u = usNow();
   // 美股放量跳空：只有纳指牛市、今天是"第二天开盘前"才算能做
   if (u && u.bull && Array.isArray(E.ep)) for (const e of E.ep) if (e.days === 0 && e.last >= e.low) rows.push({ sym: e.t + "USDT", name: U.names[e.t + "USDT"] || e.t, tier: 0, short: `放量跳空：下一个美股开盘做多，止损 ${e.low}，拿20个交易日`, kind: "ep" });
-  const HELD = {}; for (const p of allPos()) { const g = U.groupOfSym(p.sym); HELD[g] = (HELD[g] || 0) + 1; }
-  const CAPS = { crypto: 4, stock: 3, metal: 2 }, GNM = { crypto: "币", stock: "股票", metal: "金银" };
   const G = [["现在可以做", 0], ["快到了，盯着", 1], ["还在等", 2], ["信号已经出过，现在不追", 3], ["不做", 4], ["载入中", 9]];
   let html = "";
   for (const [title, t] of G) {
     const xs = rows.filter((r) => r.tier === t); if (!xs.length) continue;
     const body = xs.map((r) => {
-      const hp = loadPos(r.sym), held = numv(hp.E) > 0, gq = U.groupOfSym(r.sym), full = !held && t <= 2 && (HELD[gq] || 0) >= (CAPS[gq] || 99);
+      const hp = loadPos(r.sym), held = numv(hp.E) > 0, fr = t <= 2 ? riskFull(held) : null, full = fr != null;
       const tag = held ? `<i class="has">已有${+hp.side === -1 ? "空" : "多"}单</i>` : "";
-      const extra = held && t <= 1 ? `（已经有仓位：按上面"我的持仓"管，不重复开）` : full ? `（${GNM[gq]}已经拿了 ${HELD[gq]} 个，到上限了，这个先不开）` : "";
+      const extra = held && t <= 1 ? `（已经有仓位：按上面"我的持仓"管，不重复开）` : full ? `（手上的单子一起打到止损已经要亏 ${fr.toFixed(0)}U，到本金6%的总额度了，这个先不开）` : "";
       return `<button type="button" class="scan-row t${t}" data-sym="${esc(r.sym)}"><b>${esc(r.name)}${tag}</b><span>${esc(r.short)}${extra}</span></button>`;
     }).join("");
     html += t === 4 ? `<details class="scan-more"><summary class="scan-g">${title}（${xs.length}）：${esc(xs.map((r) => r.name).join("、"))}</summary>${body}</details>` : `<div class="scan-g t${t}">${title}（${xs.length}）</div>` + body;
@@ -3388,6 +3385,23 @@ async function needPrices() {
   const r = await fetch(`${REST}/fapi/v1/ticker/price`, { cache: "no-store" }); if (!r.ok) return;
   const a = await r.json(); if (!Array.isArray(a)) return;
   PX.m = {}; for (const x of a) PX.m[x.symbol] = +x.price; PX.at = Date.now();
+}
+// 账户规则（2026-12-15，research/contract_sizing.py，取代 risk_bt.py 的"每笔0.5% + 币4/股票3/金银2"）：
+// 每笔止损打到亏本金的0.25%；规则出的单子都做、不按品种设个数上限；所有仓位一起打到止损最多亏本金的6%（历史上从没到过，当保险）
+const ACCT_RISK = 0.0025, ACCT_TOTAL = 0.06;
+function openRiskU() {           // 所有填了止损的仓位一起打到止损会亏多少U（打到还赚的不算）；没填止损的另数
+  let r = 0, miss = 0;
+  for (const p of allPos()) {
+    const last = (typeof PX !== "undefined" && PX.m[p.sym]) || ((typeof H1 !== "undefined" && H1[p.sym]) || {}).last || p.E;
+    const qty = p.Q > 0 ? p.Q : p.N > 0 && last > 0 ? p.N / last : NaN, ps = isFinite(qty) && isFinite(p.S) ? qty * p.side * (p.S - p.E) : NaN;
+    if (isFinite(ps)) r += Math.max(0, -ps); else miss++;
+  }
+  return { r, miss };
+}
+function acctNow() { return numv(($("posAcct") || {}).value) || numv(localStorage.getItem("jsq.acct")); }
+function riskFull(held) {        // 再开一单会不会超过总额度
+  const a = acctNow(); if (held || !(a > 0)) return null;
+  const o = openRiskU(); return o.r + a * ACCT_RISK > a * ACCT_TOTAL * 1.001 ? o.r : null;
 }
 function allPos() {
   const out = [];
@@ -3520,7 +3534,7 @@ function stopAnalysis(c, S) {
   const { p, last, rule, acct, sd, f, up } = c, qty = p.Q > 0 ? p.Q : p.N > 0 ? p.N / last : NaN, out = [];
   if (!(p.side * (last - S) > 0)) return `<b class="bad">这个价现在已经${up ? "跌破" : "涨过"}了，放这里止损会马上触发。</b>`;
   if (p.liq > 0 && p.side * (S - p.liq) <= 0) out.push(`<b class="bad">在强平价 ${f(p.liq)} 外面：会先爆仓再止损，要么挪近，要么减仓。</b>`);
-  const uS = isFinite(qty) ? qty * p.side * (S - p.E) : NaN, lim = acct > 0 ? acct * 0.005 : NaN;
+  const uS = isFinite(qty) ? qty * p.side * (S - p.E) : NaN, lim = acct > 0 ? acct * ACCT_RISK : NaN;
   if (isFinite(uS)) {
     if (uS >= 0) out.push(`打到也是<b class="g">赚 ${uS.toFixed(1)}U</b>，利润锁住了。`);
     else {
@@ -3575,11 +3589,10 @@ function initStopBars() {
 const POSPLAN = {};
 function renderSlots(P) {
   const el = $("posSlots"); if (!el) return;
-  const n = {}; for (const p of P) { const g = U.groupOfSym(p.sym); n[g] = (n[g] || 0) + 1; }
-  const acct = numv(($("posAcct") || {}).value), per = acct > 0 ? acct * 0.005 : NaN;
-  const G = [["crypto", "币", 4], ["stock", "股票", 3], ["metal", "金银", 2]];
-  el.innerHTML = G.map(([g, nm, cap]) => { const k = n[g] || 0, over = k > cap;
-    return `<span class="slot${over ? " over" : ""}"><small>${nm}</small>${Array.from({ length: Math.max(cap, k) }, (_, i) => `<i class="${i < k ? (i >= cap ? "x" : "on") : ""}"></i>`).join("")}</span>`; }).join("") +
+  const acct = numv(($("posAcct") || {}).value), per = acct > 0 ? acct * ACCT_RISK : NaN;
+  const o = openRiskU(), cells = 12, used = acct > 0 ? o.r / (acct * ACCT_TOTAL / cells) : NaN;     // 12格 = 本金6%，每格0.5%（两笔的量）
+  el.innerHTML = (acct > 0 ? `<span class="slot${used > cells ? " over" : ""}"><small>额度</small>${Array.from({ length: Math.max(cells, Math.ceil(used || 0)) }, (_, i) => `<i class="${i < Math.round(used) ? (i >= cells ? "x" : "on") : ""}"></i>`).join("")}</span>` +
+    `<span class="slot per"><small>一起打到止损</small><b class="num">${o.r.toFixed(0)}/${(acct * ACCT_TOTAL).toFixed(0)}U</b></span>` : `<span class="slot per"><small>${P.length} 个仓位</small><b class="num">填本金看额度</b></span>`) +
     (isFinite(per) ? `<span class="slot per"><small>每笔最多亏</small><b class="num">${per.toFixed(0)}U</b></span>` : "");
 }
 async function renderPosList() {
@@ -3626,18 +3639,19 @@ async function renderPosList() {
   const parts = Object.keys(sum).map((g) => `${GN[g]} ${sum[g] >= 0 ? "+" : "−"}${Math.abs(sum[g]).toFixed(1)}U`);
   let t = `${P.length} 个仓位，现在合计 ${totNow >= 0 ? "+" : "−"}${Math.abs(totNow).toFixed(1)}U。<b>如果全部打到止损：${tot >= 0 ? "还赚" : "一共亏"} ${Math.abs(tot).toFixed(1)}U</b>${tot < 0 ? pc(tot) : ""}` + (parts.length > 1 ? `（${parts.join("，")}）` : "") + "。";
   if (miss.length) t += ` ${miss.join("、")} 没填止损，没算进去（点那一行，在"我已经有仓位"里填）。`;
-  // 账户规则（近5年回测 research/risk_bt.py）：每笔止损最多亏本金0.5%；同时最多 币4 / 股票3 / 金银2
-  const CAP = { crypto: 4, stock: 3, metal: 2 }, cnt = {}, big = [];
-  for (const p of P) { const g = U.groupOfSym(p.sym); cnt[g] = (cnt[g] || 0) + 1;
+  // 账户规则（research/contract_sizing.py，2026-12-15）：每笔止损最多亏本金0.25%；不按品种设个数上限；一起打到止损最多亏本金6%
+  const big = [];
+  for (const p of P) {
     const last = PX.m[p.sym] || (H1[p.sym] || {}).last, qty = p.Q > 0 ? p.Q : p.N > 0 && last > 0 ? p.N / last : NaN, ps = isFinite(qty) && isFinite(p.S) ? qty * p.side * (p.S - p.E) : NaN;
-    if (acct > 0 && isFinite(ps) && -ps > acct * 0.005 * 1.2) big.push(`${U.names[p.sym] || p.sym.replace(/USDT$/, "")}（打到止损亏 ${(-ps).toFixed(0)}U）`); }
-  const over = Object.keys(cnt).filter((g) => cnt[g] > (CAP[g] || 99));
-  const lim = acct > 0 ? (acct * 0.005).toFixed(0) : "16";
-  t += `<br><b>账户规则</b>：每笔止损打到最多亏 ${lim}U（本金0.5%）；同时最多 币4个、股票3个、金银2个。`;
+    if (acct > 0 && isFinite(ps) && -ps > acct * ACCT_RISK * 1.5) big.push(`${U.names[p.sym] || p.sym.replace(/USDT$/, "")}（打到止损亏 ${(-ps).toFixed(0)}U）`);
+  }
+  const OR = openRiskU(), overT = acct > 0 && OR.r > acct * ACCT_TOTAL;
+  const lim = acct > 0 ? (acct * ACCT_RISK).toFixed(0) : "8";
+  t += `<br><b>账户规则</b>：每笔止损打到最多亏 ${lim}U（本金的0.25%）；规则出的单子都做、不挑；所有仓位一起打到止损最多亏本金的6%${acct > 0 ? `（${(acct * ACCT_TOTAL).toFixed(0)}U）` : ""}。`;
   if (!(acct > 0)) t += ` 右上角填上本金，我才能帮你对照。`;
-  if (over.length) t += ` <b class="bad">${over.map((g) => `${GN[g]}现在 ${cnt[g]} 个，超了（上限 ${CAP[g]}）`).join("；")}</b>：同一类一跌一起跌，新的先别开。`;
+  if (overT) t += ` <b class="bad">现在一起打到止损要亏 ${OR.r.toFixed(0)}U，超过本金的6%</b>：新的先别开。`;
   if (big.length) t += ` <b class="bad">这几笔单笔风险偏大：${big.join("、")}</b>，可以减一点仓或把止损挪近。`;
-  if (acct > 0 && !over.length && !big.length && !miss.length) t += ` 现在都在规则内。`;
+  if (acct > 0 && !overT && !big.length && !miss.length) t += ` 现在都在规则内。`;
   $("posSum").innerHTML = t;
   $("posList").querySelectorAll("button.scan-row").forEach((b) => b.addEventListener("click", () => goSym(b.dataset.sym, "posBox")));
   slideLanes($("posList")); renderTodo();
@@ -4000,11 +4014,11 @@ function renderCard(force) {
   $("cardWhy").innerHTML = why + (env ? `<span class="src">（${esc(env.src)}）</span>` : "");
   // 价位
   $("cardPlan").innerHTML = dipPlan ? dipPlan : side ? plan(V, side, tf, planAt && isFinite(planAt) && side * (planAt - V.last) > 0 ? planAt : 0, sym, env, stpOv) : (noPlan || "现在不做，所以不给进场价。");
-  // 这单开多大：止损打到最多亏本金的0.5%（账户回测 research/risk_bt.py）
+  // 这单开多大：止损打到最多亏本金的0.25%（research/contract_sizing.py，2026-12-15）
   if (PLANNUM && (side || dipPlan)) {
-    const acct = numv(($("posAcct") || {}).value) || numv(localStorage.getItem("jsq.acct")) || 3200, rk = Math.abs(PLANNUM.stop / PLANNUM.E0 - 1), lose = acct * 0.005;
+    const acct = numv(($("posAcct") || {}).value) || numv(localStorage.getItem("jsq.acct")) || 3200, rk = Math.abs(PLANNUM.stop / PLANNUM.E0 - 1), lose = acct * ACCT_RISK;
     if (rk > 0) { const not = Math.min(lose / rk, acct * 0.8);
-      $("cardPlan").innerHTML += `<br><b>这单开多大</b>：止损打到最多亏 <b>${lose.toFixed(0)}U</b>（本金 ${acct.toFixed(0)}U 的0.5%）→ 满仓持仓价值约 <b>${not.toFixed(0)}U</b>（开5倍就是 ${(not / 5).toFixed(0)}U 保证金）。止损离得远就少开，离得近可以多开。`;
+      $("cardPlan").innerHTML += `<br><b>这单开多大</b>：止损打到最多亏 <b>${lose.toFixed(0)}U</b>（本金 ${acct.toFixed(0)}U 的0.25%）→ 满仓持仓价值约 <b>${not.toFixed(0)}U</b>（开5倍就是 ${(not / 5).toFixed(0)}U 保证金）。止损离得远就少开，离得近可以多开。`;
       // 赚了再加（research/add_winners_bt.py，2026-11-13 起）：做多 开一份→1R 再加一份、全部止损挪到第一笔开仓价；币可在 2R 再加；空单不加；"大跌后止跌"一次性开
       const sk = statKey(sym), sd2 = PLANNUM.side || side || 1, E0 = PLANNUM.E0, Rr = Math.abs(E0 - PLANNUM.stop), F = (x) => fmt(x, V.dp);
       if (!dipPlan && (sk === "crypto" || (sk === "stock_main" && env && env.bull && sd2 === 1))) {
@@ -4043,7 +4057,7 @@ function renderCard(force) {
       warns.push(`纳指今天涨了 ${pct(LQ.QQQ / UQ.QQQ.close - 1)}，但还在200日线下方：2000年以来熊市里纳指单日涨2%以上共283次，之后5天平均跌0.75%，20天内站回200日线的只有约六分之一——大涨日别追，等站回200日线再按牛市规则做。`);
   }
   if (["SOXLUSDT", "TQQQUSDT", "SQQQUSDT"].includes(sym)) warns.push("这是三倍杠杆ETF，波动是普通股票的三倍。");
-  warns.push("每笔止损打到最多亏本金的0.5%；同时最多拿：币4个、股票3个、金银2个。");
+  warns.push("每笔止损打到最多亏本金的0.25%；规则出的单子都做、不挑；所有仓位一起打到止损最多亏本金的6%。");
   $("cardWarn").textContent = warns.join(" ");
   $("ckLong").hidden = !(side === 1 || (dipPlan && PLANNUM)); $("ckShort").hidden = side !== -1;
   const okL = dipMode || ok(gL) || (bullDip && dipPlan), okS = ok(gS);
