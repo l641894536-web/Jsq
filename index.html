@@ -3389,6 +3389,15 @@ async function needPrices() {
 // 账户规则（2026-12-15，research/contract_sizing.py，取代 risk_bt.py 的"每笔0.5% + 币4/股票3/金银2"）：
 // 每笔止损打到亏本金的0.25%；规则出的单子都做、不按品种设个数上限；所有仓位一起打到止损最多亏本金的6%（历史上从没到过，当保险）
 const ACCT_RISK = 0.0025, ACCT_TOTAL = 0.06;
+// 每个品种最多开几倍（research/contract_liq.py，2026-12-15）：95%的时候24小时高低点外的止损在强平距离一半以内；股票合约另要躲开财报/大消息跳空
+const MAXLEV = {
+  AMDUSDT: [5, "开10倍时，止损放24小时低点外有两成多比强平距离的一半还远；不带止损拿一天，约9%的时候会碰到强平。正股5年里隔夜跳空最大37.5%（2025年10月），财报和大消息前别拿过夜。"],
+  MUUSDT: [3, "美光波动比AMD大，5倍时止损离强平太近的情况已经超过5%。财报跳空到过18%（2024年9月、2024年3月），财报前别拿过夜。"],
+  DELLUSDT: [3, "戴尔财报跳空到过36%、32%、32%（2026-11、2026-05、2024-03），开3倍也扛不住这种跳空，财报那天前一定平掉。"],
+  SPCXUSDT: [5, "上市才7个月，样本少；不带止损拿一天，10倍约8%的时候会碰到强平。"],
+  XAUUSDT: [10, "黄金一天高低差平时1.4%，10倍时止损几乎都在强平距离一半以内；但2026年1月有过1小时跳7%，超过10倍别开。"],
+  XAGUSDT: [5, "白银波动是黄金的2倍，2026年2月1小时跳过15%、一天高低差到过55%，10倍不带止损拿3天约8%会爆仓。"],
+};
 function openRiskU() {           // 所有填了止损的仓位一起打到止损会亏多少U（打到还赚的不算）；没填止损的另数
   let r = 0, miss = 0;
   for (const p of allPos()) {
@@ -4014,6 +4023,7 @@ function renderCard(force) {
   $("cardWhy").innerHTML = why + (env ? `<span class="src">（${esc(env.src)}）</span>` : "");
   // 价位
   $("cardPlan").innerHTML = dipPlan ? dipPlan : side ? plan(V, side, tf, planAt && isFinite(planAt) && side * (planAt - V.last) > 0 ? planAt : 0, sym, env, stpOv) : (noPlan || "现在不做，所以不给进场价。");
+  if (MAXLEV[sym]) $("cardPlan").innerHTML += `<br><b>最多开 ${MAXLEV[sym][0]} 倍</b>：${MAXLEV[sym][1]}`;   // research/contract_liq.py
   // 这单开多大：止损打到最多亏本金的0.25%（research/contract_sizing.py，2026-12-15）
   if (PLANNUM && (side || dipPlan)) {
     const acct = numv(($("posAcct") || {}).value) || numv(localStorage.getItem("jsq.acct")) || 3200, rk = Math.abs(PLANNUM.stop / PLANNUM.E0 - 1), lose = acct * ACCT_RISK;
