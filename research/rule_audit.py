@@ -73,7 +73,7 @@ def weekly_ci(t, L=4, B=2000):
 
 def report(name, t, plc=None, live=None):
     if not len(t): print(f"\n### {name}：没有单子"); return None
-    t = t.sort_values("ts"); lo, hi = weekly_ci(t); ALL.append(t[["ts", "u"]].assign(rule=name))
+    t = t.sort_values("ts"); lo, hi = weekly_ci(t); ALL.append(t[[c for c in ("ts", "exit_ts", "u", "R_pct", "stop0", "entry", "sym") if c in t]].assign(rule=name))
     seg = {s: t[(t.ts >= pd.Timestamp(a, tz="UTC")) & (t.ts < pd.Timestamp(b, tz="UTC"))].u for s, a, b in SEGS}
     eq = t.u.cumsum(); dd = (eq - eq.cummax()).min()
     top5 = t.u.nlargest(5).sum() / t.u.sum() if t.u.sum() > 0 else np.nan
@@ -120,9 +120,9 @@ if __name__ == "__main__":
     for sym, g in H.groupby("symbol"):
         R = g.reset_index(drop=True); L = 24; z = zero_(R)
         bl, bs = brk_signals(R, L); tl, _ = tech_signals(R, L, day_trend(D[D.symbol == sym], R.ts, False))
-        acc["跌破做空"].append(tag(simulate(R, L, z, bs, L), btc, False, "UTC"))
-        acc["突破做多"].append(tag(simulate(R, L, bl, z, L), btc, True, "UTC"))
-        acc["技术面翻多"].append(tag(simulate(R, L, tl, z, L), btc, True, "UTC"))
+        acc["跌破做空"].append(tag(simulate(R, L, z, bs, L), btc, False, "UTC").assign(sym=sym))
+        acc["突破做多"].append(tag(simulate(R, L, bl, z, L), btc, True, "UTC").assign(sym=sym))
+        acc["技术面翻多"].append(tag(simulate(R, L, tl, z, L), btc, True, "UTC").assign(sym=sym))
         plc["跌破做空"].append(placebo(R, L, bs, -1, btc, False, "UTC")); plc["突破做多"].append(placebo(R, L, bl, 1, btc, True, "UTC"))
         print("  done", sym, flush=True)
     for k, v in acc.items():
@@ -137,7 +137,7 @@ if __name__ == "__main__":
         g = load.dukascopy(dk, start="2021-06").sort_values("ts").reset_index(drop=True); g["ts"] = pd.to_datetime(g.ts, utc=True)
         dc = g.set_index(g.ts.dt.tz_convert("America/New_York").dt.tz_localize(None).dt.normalize()).close.groupby(level=0).last()
         f50 = above_ma(dc, 50); L = 24; bl, _ = brk_signals(g, L)
-        t = tag(simulate(g, L, bl, zero_(g), L), f50, True, "America/New_York")
+        t = tag(simulate(g, L, bl, zero_(g), L), f50, True, "America/New_York").assign(sym=dk)
         p = placebo(g, L, bl, 1, f50, True, "America/New_York")
         OUT.append(report(f"{sym}·50日线上突破做多", t, p, live_trades("突破", ["XAUUSDT" if dk == "XAUUSD" else "XAGUSDT"])))
     # ===== AMD/美光/戴尔（Dukascopy 正股，交易时段）
@@ -151,17 +151,17 @@ if __name__ == "__main__":
         dd = R.groupby(R.ts.dt.tz_convert("America/New_York").dt.normalize()).agg(ts=("ts", "first"), close=("close", "last")).reset_index(drop=True)
         dd["ts"] = dd.ts.dt.floor("D")
         bl, _ = brk_signals(R, L); tl, _ = tech_signals(R, L, day_trend(dd, R.ts, True))
-        tb = tag(simulate(R, L, bl, z, L), qqq, True, "America/New_York"); accS["突破做多"].append(tb)
-        accS["技术面翻多"].append(tag(simulate(R, L, tl, z, L), qqq, True, "America/New_York"))
+        tb = tag(simulate(R, L, bl, z, L), qqq, True, "America/New_York").assign(sym=s); accS["突破做多"].append(tb)
+        accS["技术面翻多"].append(tag(simulate(R, L, tl, z, L), qqq, True, "America/New_York").assign(sym=s))
         plS.append(placebo(R, L, bl, 1, qqq, True, "America/New_York")); nS.append(len(tb))
         ep = [e for e in dip_episodes(R, ndx_up, bear) if e["ok"] and e["ts"] >= START]
-        accS["回调企稳"].append(pd.DataFrame(ep))
+        accS["回调企稳"].append(pd.DataFrame(ep).assign(sym=s, R_pct=lambda d: (d.entry - d.stop0) / d.entry) if ep else pd.DataFrame())
         print("  done", s, flush=True)
     MAIN = ["AMDUSDT", "MUUSDT", "DELLUSDT"]
     t = pd.concat(accS["突破做多"], ignore_index=True); p = list(np.nansum(np.array(plS) * np.array(nS)[:, None], axis=0) / max(sum(nS), 1))
     OUT.append(report("AMD/美光/戴尔·牛市突破做多", t, p, live_trades("突破", MAIN)))
     OUT.append(report("AMD/美光/戴尔·牛市技术面翻多", pd.concat(accS["技术面翻多"], ignore_index=True), None, live_trades("技术面翻多", MAIN)))
-    dp = pd.concat(accS["回调企稳"], ignore_index=True); dp["ts"] = pd.to_datetime(dp.ts, utc=True)
+    dp = pd.concat(accS["回调企稳"], ignore_index=True); dp["ts"] = pd.to_datetime(dp.ts, utc=True); dp["exit_ts"] = pd.to_datetime(dp.exit_ts, utc=True)
     OUT.append(report("AMD/美光/戴尔·熊市回调企稳", dp, None, live_trades("回调企稳", MAIN)))
     A = pd.concat(ALL, ignore_index=True); A.to_pickle("/tmp/rule_audit_trades.pkl")
     # 最近半年报警（机械规则，2026-12-14 定）：最近183天回放合计 比 历史上任何一个半年（月末滚动183天）都差 → 暂停，只自动记账；
