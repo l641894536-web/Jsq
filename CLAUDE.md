@@ -120,6 +120,8 @@ Local pandas has no pyarrow, so storage is CSV + xz, monthly partitions (`<datas
   （ashare_brake_small_strict 依赖 /home/claude/bt/_factors.pkl、_strategy.pkl、_asent.pkl：先跑 ashare_factor_bt.py（要 fund 分支克隆在 /home/claude/fund）、
   用 world('2015-01-01')["s"] 存 _asent.pkl、再跑 ashare_strategy_bt.py）。
 - 被套加仓条件严格重测（research/ashare_add_strict.py）：条件满足时加的那份比不满足时同月多赚10~12个点，科技池四段都正 → 规矩不变，holdjs 加了一句。
+- 正股页'我的正股'（2026-12-15）：顶部'放在一起看'（`mixHTML`，读 stocks_a.json 的 `corr` = A_MIN_CODES 个股+场内ETF+EW 近250天日涨跌相关）、每只'拿着还是换成大盘'（`NOW` 常量，按月平均）、
+  ETF 字段 `trk`（"us" = 跟踪美股，页面大盘看纳指100）和 `prem`（溢价估算，env_pipeline 用 Yahoo 159659.SZ/QQQ/CNY=X）。研究里的'平均'一律用按月平均（和区间同口径），不要用单次平均。
 - 持仓从现在起（research/holding_state_bt.py）：深跌科技股在全A等权200日线下时一年平均跑赢全A（+10%），自己多跌20%以上的那种 +5.5% 不显著；增速高没额外帮助。159659 溢价用 159659/上一个QQQ收盘 比过去一年中位数估（CNY=X 2026-12-14 加进 Yahoo 列表，之后可扣汇率）。
 - 外盘→A股开盘（research/overnight_open_bt.py）和"涨了卖、跌破卖价才买回"（research/stuck_swing_bt.py）：都不赚，没做成规则。sz.159659（纳指100ETF，用户持仓）已加进 A_MIN_CODES 和 US_EXTRA_STOCKS。
 - 同步源文件：index.html 里内联的 workbench_card.js（第6个 <script>，无 id）、vizjs、picksjs、holdjs 改了要把源文件也改成一样（按前300字符对上块，再整体覆盖）。

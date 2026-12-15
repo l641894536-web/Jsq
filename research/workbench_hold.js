@@ -7,6 +7,13 @@ const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": 
 const pc = (x, d = 1) => x == null || !isFinite(x) ? "—" : (x >= 0 ? "+" : "−") + Math.abs(x * 100).toFixed(d) + "%";
 const fp = (x) => x == null || !isFinite(x) ? "—" : x.toFixed(x < 10 ? 3 : 2);
 const KEY = "jsq.mystk";
+// 深跌（离一年高点 −40% 以下）之后一年：拿着它 比 同期拿全A等权 多赚多少（research/holding_state_bt.py，科技池每月抽样、第二天开盘买、扣费、2016-07起，按月平均+区间）
+const NOW = {
+  good: ["+6.8%", "+3.2% ~ +10.3%", "七成月份", "站得住"],
+  selfDn: ["+5.0%", "−1.4% ~ +11.3%", "六成月份", "没证实，但分四段都不比大盘差"],
+  worst: ["−0.1%", "−14.6% ~ +14.3%", "不到三成月份", "差别太大，看不出"],
+  mktUp: ["−4.2%", "−9.2% ~ +0.7%", "三成月份", "偏弱，没证实"],
+};
 // 回测数字（250天后；"加仓" = 跌到起点的90%、80%各加1份，按原来1份算的盈亏）
 const ST = {
   A: {
@@ -61,7 +68,7 @@ async function data() {
   if (!A || !U) {
     const [a, u] = await Promise.all([getJ("stocks_a.json"), getJ("stocks_us.json")]);
     const idx = (d, F) => { const m = {}; if (d && d.rows) for (const r of d.rows) m[r[0]] = Object.fromEntries(F.map((k, i) => [k, r[i]])); return m; };
-    A = a ? { s: idx(a, a.fields), e: a.etf ? idx(a.etf, a.etf.fields) : {}, mkt60: a.mkt60, date: a.date } : { s: {}, e: {} };
+    A = a ? { s: idx(a, a.fields), e: a.etf ? idx(a.etf, a.etf.fields) : {}, mkt60: a.mkt60, date: a.date, corr: a.corr } : { s: {}, e: {} };
     U = u && u.hold ? { s: idx(u.hold, u.hold.fields), qqq60: u.hold.qqq60, date: u.hold.date } : { s: {} };
   }
 }
@@ -110,6 +117,12 @@ function judge(h, row, live, isUS, isETF) {
   const pnl = h.cost ? p / h.cost - 1 : null;
   const o = { p, hi, dd, rel, pnl, R, lines: [], chips: [] };
   const line30 = hi * 0.7, add1 = hi * 0.63, add2 = hi * 0.56;
+  if (row.prem != null && isFinite(row.prem)) {       // 跟踪美股的场内ETF：溢价估算（env_pipeline：收盘 ÷ 前一晚QQQ×汇率，和自己过去一年中位数比）
+    const pr = row.prem;
+    o.chips.push([pr >= 0.05 ? "warn" : "flat", `比平常贵 ${pc(pr)}`]);
+    o.prem = pr;
+    o.lines.push(`<b>场内价格</b>：${pr >= 0.03 ? `比平常贵约 <b>${pc(pr)}</b>` : pr <= -0.03 ? `比平常便宜约 ${pc(-pr).replace("+", "")}` : "和平常差不多"}（估算：收盘价 ÷ 前一晚QQQ × 汇率，和它自己过去一年的正常水平比）。${pr >= 0.03 ? "现在加仓要先多付这一截；以前贵成这样之后一两个月，回落和继续变贵大约各一半，等不出准点，所以<b>先不加</b>。" : ""}`);
+  }
   if (dd > -0.3) {
     o.chips.push(["flat", `离一年高点 ${pc(dd)}`]);
     o.state = "none";
@@ -133,9 +146,14 @@ function judge(h, row, live, isUS, isETF) {
     const lv = [[add1, "第1份"], [add2, "第2份"]].map(([x, nm]) => `${nm} <b>${fp(x)}</b>${p <= x ? "（已到）" : ""}`).join("，");
     const left = Math.max(0, cap - (h.u || 1)), hit = (p <= add1 ? 1 : 0) + (p <= add2 ? 1 : 0);
     const now = left === 0 ? "<b>你已经加满了，再跌也不加</b>" : hit && (h.u || 1) - 1 < hit ? `你现在 ${h.u || 1} 份，<b>已经到了 ${Math.min(hit, left)} 个价位，还没加的现在可以加</b>，再跌也最多到3份` : `你现在 ${h.u || 1} 份，还能加 ${left} 份`;
-    o.lines.push(`<b>跌了加不加</b>：大家一起跌的这种，跌到一年高点的63%、56%各加1份：${lv}。${now}。` + (isUS || isETF ? "" : `<small class="note">12月按严格口径重测过（第二天开盘买、扣费、2016年起四段）：这种情况加的那份，250天后科技股平均 +23%、比同期买全A等权多约8个点；条件不满足时加，反而比买全A少约4个点。</small>`));
+    o.lines.push(`<b>跌了加不加</b>：大家一起跌的这种，跌到一年高点的63%、56%各加1份：${lv}。${now}。` + (isUS || isETF ? "" : `<small class="note">12月按严格口径重测过（第二天开盘买、扣费、2016年起四段，按月平均）：这种情况加的那份，一年后科技股平均 +17%、比同期买全A等权多约5个点（区间 +1~+9）；但最差的一成月份，那个月加的一年后平均亏12.5%。条件不满足时加：全A里比买全A少约4个点（站得住），科技股里看不出差别。</small>`));
   } else {
     o.lines.push(`<b>跌了加不加</b>：<b>不加</b>。${mktDown === false ? "大盘还在200日线上、只有它跌了30%，" : ""}${self ? "它自己比大盘多跌这么多，" : ""}这种时候"越跌越加"最差的10%要亏掉原来那份的 ${S ? S.aw.replace("−", "") : "八九成"}，加进去的钱等于跟着一起亏。`);
+  }
+  // 从现在起：拿着 还是 换成大盘（只有A股深跌的数字）
+  if (!isUS && dd <= -0.4) {
+    const N = NOW[good ? "good" : (mktDown ? "selfDn" : (self ? "worst" : "mktUp"))];
+    if (N) o.lines.push(`<b>拿着还是换成大盘</b>：像它现在这样（跌了40%以上，${good ? "大盘也在200日线下、它跟着大盘跌" : mktDown ? "大盘在200日线下、它自己多跌" : self ? "大盘没跌、它自己多跌" : "大盘没跌"}），之后一年拿着它比换成全A等权平均 <b>${N[0]}</b>（区间 ${N[1]}，${N[2]}为正）——${N[3]}。${good || mktDown ? "不用割了换大盘。" : ""}`);
   }
   // 涨了卖不卖
   let L = null, bounce = null;
@@ -165,20 +183,44 @@ function judge(h, row, live, isUS, isETF) {
   return o;
 }
 
+// 放在一起看：持仓两两相关（stocks_a.json 的 corr，近250天日涨跌）+ 哪只能加
+function mixHTML(res) {
+  const C = A.corr, out = [];
+  let avg = null;
+  if (C && C.codes) {
+    const ix = Object.fromEntries(C.codes.map((c, i) => [c, i])), hs = res.filter((o) => !o.isUS && ix[o.code] != null), pairs = [];
+    for (let i = 0; i < hs.length; i++) for (let j = i + 1; j < hs.length; j++) { const v = C.m[ix[hs[i].code]][ix[hs[j].code]]; if (v != null) pairs.push([v, hs[i].name, hs[j].name]); }
+    if (pairs.length) {
+      pairs.sort((a, b) => b[0] - a[0]); avg = pairs.reduce((t, x) => t + x[0], 0) / pairs.length;
+      const ew = hs.map((o) => C.m[ix[o.code]][ix.EW]).filter((v) => v != null), ewA = ew.length ? ew.reduce((a, b) => a + b, 0) / ew.length : null;
+      out.push(`近一年每天涨跌的相关：${pairs.slice(0, 4).map((x) => `${esc(x[1])}–${esc(x[2])} <b>${x[0].toFixed(2)}</b>`).join("、")}（1 = 完全同涨同跌${ewA != null ? `；和全A等权平均是 ${ewA.toFixed(2)}` : ""}）。` +
+        (avg >= 0.55 ? `平均 ${avg.toFixed(2)}，<b>基本是同一笔押注</b>，一起跌的时候没有东西对冲。` : `平均 ${avg.toFixed(2)}。`));
+    }
+  }
+  const pr = res.filter((o) => o.prem >= 0.03), g = res.filter((o) => o.state === "good" && !(o.prem >= 0.03)), b = res.filter((o) => o.state === "bad");
+  if (g.length || b.length || pr.length)
+    out.push(`加仓只加满足条件的：${g.length ? `<b>${g.map((o) => esc(o.name)).join("、")}</b>` : "现在<b>没有</b>"}${b.length ? `；${b.map((o) => esc(o.name)).join("、")} 不加` : ""}${pr.length ? `；${pr.map((o) => esc(o.name)).join("、")} 场内价格偏贵，先不加` : ""}。`);
+  if (g.length && (g.length >= 2 || (avg != null && avg >= 0.55)))
+    out.push(`${g.length >= 2 ? "这几只往往同一个月一起到加仓价" : "要加的这只和其他几只同涨同跌，加它等于整个组合一起加重"}：历史上最差的那一成月份，那个月加的仓一年后平均亏12.5%，加之前按"一起亏"来算能不能扛。`);
+  return out.length ? `<div class="pk-rule"><b>放在一起看</b><p>${out.join("<br>")}</p></div>` : "";
+}
+
 async function render() {
   const box = $("holdBody"); if (!box || !window.JSQ_ENV) return;
   await data();
   const L = load();
   const live = await quotes(L.map((h) => h.c));
-  let nGood = 0, nBad = 0, nNone = 0, miss = [];
+  let nGood = 0, nBad = 0, nNone = 0, miss = []; const res = [];
   const html = L.map((h) => {
     const isUS = !/^(sh|sz)/.test(h.c), code = isUS ? h.c : h.c.slice(2);
     const row = isUS ? U.s[h.c] : (A.s[code] || A.e[code]);
     const isETF = !isUS && !A.s[code] && !!A.e[code];
+    const usLike = isUS || (isETF && row && row.trk === "us");     // 159659 这类：大盘看纳指100
     const q = live[h.c];
     const name = (row && row.name) || (q && q.name) || h.c;
     if (!row || !row.px || row.dd == null) { miss.push(h.c); return `<div class="tk-r"><div class="tk-h"><b>${esc(name)}</b>${q ? `<span class="tk-p num">${fp(q.px)}</span>` : ""}</div><p class="note">数据里没有这只（${esc(h.c)}）：A股个股、国泰/国联安半导体ETF、科创50ETF、美股约570只有数据。</p></div>`; }
-    const o = judge(h, row, q && q.px, isUS, isETF);
+    const o = judge(h, row, q && q.px, usLike, isETF);
+    o.name = name; o.code = code; o.isUS = isUS; res.push(o);
     if (o.state === "good") nGood++; else if (o.state === "bad") nBad++; else nNone++;
     const chips = o.chips.map(([c, t]) => `<span class="chip ${c}">${t}</span>`).join("");
     const pl = o.pnl != null ? `<span class="hd-pl ${o.pnl >= 0 ? "up" : "down"}">成本 ${fp(h.cost)} · ${pc(o.pnl)}</span>` : "";
@@ -191,6 +233,7 @@ async function render() {
   if (nNone) sum.push(`${nNone} 只还没被套到30%`);
   $("holdSum").innerHTML = sum.length ? `你的 ${L.length - miss.length} 只：${sum.join("；")}。反弹都不用急着卖，只有超过上限的份数要在反弹时卖掉。` : "";
   box.innerHTML = html;
+  const mx = $("holdMix"); if (mx) mx.innerHTML = mixHTML(res);
   const ad = A.date, ud = U.date;
   $("holdNote").textContent = `收盘数据 A股 ${ad || "—"}、美股 ${ud || "—"}；现价来自腾讯行情，取不到就用收盘价。`;
 }

@@ -499,13 +499,38 @@ def _stocks():
                 _ev2 = _ea[-1] / np.nanmean(_ea[-200:], axis=0) - 1
                 _em6 = _ea[-1] / _ea[-61] - 1
                 _ev6 = _ea[-1] / np.nanmean(_ea[-60:], axis=0) - 1
-            _enm = {"512760": "半导体ETF(国泰)", "512480": "半导体ETF(国联安)", "588000": "科创50ETF"}
+            _enm = {"512760": "半导体ETF(国泰)", "512480": "半导体ETF(国联安)", "588000": "科创50ETF", "159659": "纳指100ETF(招商)"}
+            # 跟踪美股的场内ETF：页面按纳指100判断大盘；溢价估算 = 收盘 ÷（前一个美股收盘的QQQ × 美元兑人民币），和自己过去一年中位数比（2026-12-15）
+            _etrk = {"159659": "QQQ"}; _eprem = {}
+            try:
+                _yu = load.us_daily([k + ".SZ" for k in _etrk] + list(set(_etrk.values())) + ["CNY=X"], start=str((dates[-1] - pd.Timedelta(days=500)).date()))
+                _yu["date"] = pd.to_datetime(_yu.date); _yp = _yu.pivot(index="date", columns="ticker", values="close")
+                for k, und in _etrk.items():
+                    e_ = _yp[k + ".SZ"].dropna(); u_ = _yp[und].dropna(); f_ = _yp["CNY=X"].dropna()
+                    prev = e_.index - pd.Timedelta(days=1)
+                    rt = pd.Series(e_.to_numpy() / (u_.reindex(prev, method="ffill").to_numpy() * f_.reindex(prev, method="ffill").to_numpy()), index=e_.index).dropna()
+                    if len(rt) >= 150: _eprem[k] = float(rt.iloc[-1] / rt.iloc[-250:].median() - 1)
+            except Exception as e:
+                print("etf premium skipped:", repr(e))
             _Ew = pd.DataFrame(_ea[-520:])      # ETF 数据短（2026 起），一年新高/120天低点放宽到有多少用多少
             _eev = (_Ew >= _Ew.rolling(250, min_periods=60).max() - 1e-12) & (_Ew >= 1.5 * _Ew.rolling(120, min_periods=40).min())
             _eru = _eev.iloc[-250:].any(axis=0).to_numpy()
-            stocks["etf"] = dict(fields=["code", "name", "px", "dd", "v200", "m60", "bs", "bup", "ru", "v60"],
+            stocks["etf"] = dict(fields=["code", "name", "px", "dd", "v200", "m60", "bs", "bup", "ru", "v60", "trk", "prem"],
                                  rows=[[c[3:], _enm.get(c[3:], c[3:]), r(float(_ea[-1, k]), 3), r(float(_edd[k]), 3), r(float(_ev2[k]), 3), r(float(_em6[k]), 3),
-                                        int(_ebs[k]), r(float(_ebu[k]), 3), int(_eru[k]), r(float(_ev6[k]), 3)] for k, c in enumerate(_dc.columns) if np.isfinite(_ea[-1, k])])
+                                        int(_ebs[k]), r(float(_ebu[k]), 3), int(_eru[k]), r(float(_ev6[k]), 3),
+                                        "us" if c[3:] in _etrk else "", r(_eprem[c[3:]], 3) if c[3:] in _eprem else None] for k, c in enumerate(_dc.columns) if np.isfinite(_ea[-1, k])])
+            # 持仓一起看：近250天日涨跌的两两相关（A_MIN_CODES 里的个股 + 场内ETF + 全A等权），页面拿用户自己的持仓去查
+            try:
+                _cm = {}
+                _ix = {c: i for i, c in enumerate(codes)}
+                for c in _cfg.A_MIN_CODES:
+                    if c in _ix: _cm[c[3:]] = pd.Series(adj[-251:, _ix[c]])
+                for k, c in enumerate(_dc.columns): _cm[c[3:]] = pd.Series(_ea[-251:, k])
+                _cm["EW"] = pd.Series(s["等权指数"].to_numpy()[-251:])
+                _cr = pd.DataFrame(_cm).pct_change().iloc[1:].corr(min_periods=120)
+                stocks["corr"] = dict(codes=list(_cr.columns), m=[[None if not np.isfinite(v) else round(float(v), 2) for v in row] for row in _cr.to_numpy()], days=250)
+            except Exception as e:
+                print("corr skipped:", repr(e))
     except Exception as e:
         print("etf rows skipped:", repr(e))
     json.dump(stocks, open(os.path.join(os.path.dirname(os.path.abspath(args.out)), "stocks_a.json"), "w"), ensure_ascii=False, separators=(",", ":"), allow_nan=False)
