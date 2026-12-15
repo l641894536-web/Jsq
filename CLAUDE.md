@@ -125,6 +125,7 @@ Local pandas has no pyarrow, so storage is CSV + xz, monthly partitions (`<datas
 - 持仓从现在起（research/holding_state_bt.py）：深跌科技股在全A等权200日线下时一年平均跑赢全A（+10%），自己多跌20%以上的那种 +5.5% 不显著；增速高没额外帮助。159659 溢价用 159659/上一个QQQ收盘 比过去一年中位数估（CNY=X 2026-12-14 加进 Yahoo 列表，之后可扣汇率）。
 - 外盘→A股开盘（research/overnight_open_bt.py）和"涨了卖、跌破卖价才买回"（research/stuck_swing_bt.py）：都不赚，没做成规则。sz.159659（纳指100ETF，用户持仓）已加进 A_MIN_CODES 和 US_EXTRA_STOCKS。
 - 同步源文件：index.html 里内联的 workbench_card.js（第6个 <script>，无 id）、vizjs、picksjs、holdjs 改了要把源文件也改成一样（按前300字符对上块，再整体覆盖）。
+- 不设止损/换出场/外部过滤（2026-12-15，research/exit_nostop_bt.py，盯市+风险拉平比）：都不比现在好，规则不变。
 - 合约账户规则（2026-12-15，research/contract_sizing.py，读 rule_audit 的 /tmp/rule_audit_trades.pkl，要先跑 rule_audit.py）：每笔止损亏本金0.25%（`ACCT_RISK`）、不设品种个数上限、
   所有仓位一起打到止损 ≤ 本金6%（`ACCT_TOTAL`，`openRiskU`/`riskFull` 在 card.js）；取代 risk_bt.py 的'0.5% + 币4/股票3/金银2'。标准：一年最大回撤95%不超过20%（Claude 定的）。
 - 模拟仓（今天页 `renderPaper`，2026-11-13）：以 ledger.json 为准，页面用实时小时线把没平的单子往前推（`sigEngine` 的 trace 带出场价/原因），
