@@ -325,6 +325,13 @@
    "title": "外盘→A股开盘、'涨了卖跌破才买回'：都不赚",
    "why": "外盘只解释开盘跳空，不预测开盘之后；高开就卖平均吃亏。用户提的被套后'连涨就卖、跌破卖价才买回'比一直拿着差（250天少约9个点），多数没机会买回。都不做成规则。",
    "ev": "research/overnight_open_bt.py, research/stuck_swing_bt.py"
+  },
+  {
+   "d": "2026-12-15",
+   "kind": "界面",
+   "title": "正股页'我的正股'加了'放在一起看'、'拿着还是换成大盘'、纳指ETF溢价；今天页加'美国大数据'",
+   "why": "放在一起看：持仓两两相关（近250天，stocks_a.json 的 corr），只在满足条件的那只加仓，并提示一起加就要按一起亏算。拿着还是换成大盘：research/holding_state_bt.py 按月平均的数字。纳指100ETF(159659)：大盘改看纳指100；溢价估算（收盘÷前一晚QQQ×汇率，和过去一年中位数比），现在约+10.6%，先不加。另：被套加仓的数字改成按月平均（+17%、比全A多约5个点；之前写的+23%/8个点偏高）。美国大数据：非农/CPI/议息的北京时间（bls.gov、federalreserve.gov），只提醒不挡信号。",
+   "ev": "research/holding_state_bt.py, research/ashare_add_strict.py, pages/env_pipeline.py"
   }
  ]
 }
