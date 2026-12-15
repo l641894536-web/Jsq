@@ -272,12 +272,12 @@ function renderValHead(B, L0) {
   let v;
   if (!L) v = "自动记账还没载入。";
   else if (n < 10) v = `规则定下以后才 <b>${n}</b> 笔，太少，看不出好坏：按回测，至少要30笔左右，才分得清是规则的问题还是运气。现在照做、不挑单。`;
-  else if (tot < lo) v = `<b class="r">低于正常范围</b>：${n} 笔按回测应该在 ${sgn(lo, 0)} ~ ${sgn(hi, 0)}U 之间，实际 ${sgn(tot, 0)}U。要停下来查是不是行情变了。`;
+  else if (tot < lo) v = `<b class="neg">低于正常范围</b>：${n} 笔按回测应该在 ${sgn(lo, 0)} ~ ${sgn(hi, 0)}U 之间，实际 ${sgn(tot, 0)}U。要停下来查是不是行情变了。`;
   else if (tot > hi) v = `<b class="g">好于正常范围</b>：${n} 笔按回测应该在 ${sgn(lo, 0)} ~ ${sgn(hi, 0)}U 之间，实际 ${sgn(tot, 0)}U。多半是运气好，别因此加大仓位。`;
   else v = `<b>在正常范围里</b>：${n} 笔按回测应该在 ${sgn(lo, 0)} ~ ${sgn(hi, 0)}U 之间，实际 ${sgn(tot, 0)}U。照做。`;
   el.innerHTML = `<div><small>近5年回测 · 平均每笔</small><b class="${S.m >= 0 ? "g" : "r"}">${sgn(S.m)}U</b><p>${S.n} 笔，赚钱的 ${Math.round(S.win * 100)}%，合计 ${sgn(S.sum, 0)}U</p></div>` +
     `<div><small>规则定下以后 · 合计</small><b class="${tot >= 0 ? "g" : "r"}">${sgn(tot)}U</b><p>${n} 笔${L ? `（已平 ${L.closed || 0}，持仓中 ${L.open || 0}）` : ""}，${L && L.frozen ? L.frozen.slice(5).replace("-", "月") + "日起" : ""}</p></div>` +
-    `<div class="verdict"><span>${v}</span></div>` + (W.length ? `<div class="verdict warnrow"><span><b class="r">最近半年变差的：</b>${W.map((w) => `${w.k}（${w.n}笔，平均${sgn(w.m, 0)}U；5年里 ${w.g}/${w.t} 个半年是赚的）`).join("、")}。一个半年亏不等于规则失效，但要盯着：规则定下以后这几条的自动记账攒到15笔还是亏的，就先停掉、重新验证。</span></div>` : "");
+    `<div class="verdict"><span>${v}</span></div>` + (W.length ? `<div class="verdict warnrow"><span><b class="neg">最近半年变差的：</b>${W.map((w) => `${w.k}（${w.n}笔，平均${sgn(w.m, 0)}U；5年里 ${w.g}/${w.t} 个半年是赚的）`).join("、")}。一个半年亏不等于规则失效，但要盯着：规则定下以后这几条的自动记账攒到15笔还是亏的，就先停掉、重新验证。</span></div>` : "");
   const sub = $("valSub"); if (sub) sub.textContent = L && L.data_to ? `记账数据到 ${String(L.data_to).slice(5, 10).replace("-", "月")}日` : "";
 }
 
@@ -292,13 +292,13 @@ function renderAudit() {
   const nP = Object.keys(A.pause || {}).length;
   let h = `<p>用和自动记账同一套代码，把每条规则从2021年11月回放到现在（币用币安小时线，金银和AMD/美光/戴尔用正股/现货小时线），每笔按100U开5倍、扣手续费。` +
     `<b>8条单独看都是"候选"</b>：平均都赚，但单条的区间都碰到0（单条样本还不够证明）。<b>合在一起是显著的</b>：${P.n}笔，平均每笔 ${u(P.mean)}（区间 ${u(P.lo)} ~ ${u(P.hi)}）。` +
-    `所以做法是：没报警的规则一起照做、不挑单；${nP ? `<b class="r">最近半年是5年里最差的那几条先停</b>，只自动记账，每月重跑，恢复了再做。` : "现在没有报警的规则。"}</p>`;
+    `所以做法是：没报警的规则一起照做、不挑单；${nP ? `<b class="neg">最近半年是5年里最差的那几条先停</b>，只自动记账，每月重跑，恢复了再做。` : "现在没有报警的规则。"}</p>`;
   const segN = ["21-22", "23", "24", "25起"];
   for (const r of A.rows) {
     const al = r.alarm, tag = al ? `<span class="tag p">暂停</span>` : `<span class="tag c">${r.verdict}</span>`;
     const seg = ["2021-11~2022", "2023", "2024", "2025~"].map((k) => (r.seg || {})[k] || [null, 0]).map((v, i) => `<i class="${v[0] == null ? "" : v[0] > 0 ? "g" : "r"}">${segN[i]} ${v[0] == null ? "—" : u(v[0])}</i>`).join("");
     h += `<div class="aud-r"><div class="h"><b>${String(r.rule).replace(/[&<>"]/g, "")}</b>${tag}</div>` +
-      `<span>平均每笔 <b>${u(r.mean)}</b>（区间 ${u(r.lo)} ~ ${u(r.hi)}，${r.n}笔，赚的 ${Math.round(r.win * 100)}%）</span>` + (r.plc != null ? `<span>同样环境里随便进场、同样止损：平均每笔 ${u(r.plc)}（抽20次，规则${r.beat >= 0.9 ? "每次都比它好" : "不一定比它好"}）${r.top5 != null && r.top5 > 0.75 ? `；<b class="r">最赚的5笔占了合计的 ${Math.round(r.top5 * 100)}%</b>，靠少数大单` : ""}</span>` : (r.top5 != null && r.top5 > 0.75 ? `<span><b class="r">最赚的5笔占了合计的 ${Math.round(r.top5 * 100)}%</b>，靠少数大单</span>` : "")) +
+      `<span>平均每笔 <b>${u(r.mean)}</b>（区间 ${u(r.lo)} ~ ${u(r.hi)}，${r.n}笔，赚的 ${Math.round(r.win * 100)}%）</span>` + (r.plc != null ? `<span>同样环境里随便进场、同样止损：平均每笔 ${u(r.plc)}（抽20次，规则${r.beat >= 0.9 ? "每次都比它好" : "不一定比它好"}）${r.top5 != null && r.top5 > 0.75 ? `；<b class="neg">最赚的5笔占了合计的 ${Math.round(r.top5 * 100)}%</b>，靠少数大单` : ""}</span>` : (r.top5 != null && r.top5 > 0.75 ? `<span><b class="neg">最赚的5笔占了合计的 ${Math.round(r.top5 * 100)}%</b>，靠少数大单</span>` : "")) +
       `<div class="seg">${seg}</div>` +
       `<small>最近半年 ${r.half >= 0 ? "+" : "−"}${Math.abs(r.half)}U · 5年里最差的半年 ${r.half_worst >= 0 ? "+" : "−"}${Math.abs(r.half_worst)}U${al ? " → 比以前任何半年都差，先停" : ""}</small></div>`;
   }
@@ -453,7 +453,7 @@ function renderPaperRules(B) {
     let v = "—";
     if (!sb) v = "没有可比的回测";
     else if (sc.n < 10) v = `才 ${sc.n} 笔已平，看不出来`;
-    else { const z = (sc.m - sb.m) / (sb.sd / Math.sqrt(sc.n)); v = z < -1.64 ? `<b class="r">明显差于回测</b>` : z > 1.64 ? `<b class="g">好于回测</b>（多半运气）` : "和回测一致"; if (z < -1.64 && sc.n >= 15) flag.push(r.k); }
+    else { const z = (sc.m - sb.m) / (sb.sd / Math.sqrt(sc.n)); v = z < -1.64 ? `<b class="neg">明显差于回测</b>` : z > 1.64 ? `<b class="g">好于回测</b>（多半运气）` : "和回测一致"; if (z < -1.64 && sc.n >= 15) flag.push(r.k); }
     const op = r.op.reduce((a, b) => a + b, 0);
     return `<div class="prl"><b class="prn">${r.k}</b><span class="prv"><b class="${sc.sum >= 0 ? "g" : "r"}">${sgn(sc.sum)}U</b></span>` +
       `<small class="prd">模拟仓已平 ${sc.n} 笔${sc.n ? `，每笔 ${sgn(sc.m)}U` : ""}${r.op.length ? `；持仓中 ${r.op.length} 笔，浮动 ${sgn(op)}U` : ""}。5年回测每笔 ${sb ? `${sgn(sb.m)}U（${sb.n} 笔）` : "—"}</small><span class="prj">${v}</span></div>`;

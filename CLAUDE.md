@@ -107,7 +107,8 @@ Local pandas has no pyarrow, so storage is CSV + xz, monthly partitions (`<datas
 - 行情结构图（2026-11-15，只描述结构、不是策略）：research/swing_chart.py [输出目录]——沪电/工业富联/国泰半导体ETF/紫金/风华/浪潮 的摆动高低点。
   转折幅度逐日因果计算（5×之前250日日收益标准差，限制12%~22%）；收盘反向走够幅度才"已确认"，否则"候选"。三种价位分开叫：算法确认价 / 局部结构参考价 / 中期压力位。
 - 黄金宏观对照（2026-11-17）：research/gold_macro_bt.py——美元指数/10年美债利率/TIP 在各自50日线上下，对黄金之后20/60天和日线做法的影响；结论：同日反向关系存在，但当信号或过滤条件都没有稳定增益。US_EXTRA_STOCKS 加了 TIP、DX-Y.NYB。
-- 美国大数据日研究 research/event_bt.py（CPI/非农/议息日期写死在脚本里，来自美联储和 BLS 官网存档）：结论在 env_static findings，页面"本周大事"提醒还没做。
+- 美国大数据日研究 research/event_bt.py（CPI/非农/议息日期写死在脚本里，来自美联储和 BLS 官网存档）：结论在 env_static findings。今天页"美国大数据"（2026-12-15，`renderEvents` 在 card.js）读 gh-pages `events.json`
+  （手工维护：bls.gov 2027 发布表 + federalreserve.gov 2026-11-12 的2027议息日程，存 UTC 时间；**每年年底补下一年**），只提醒、不挡信号。
 - 严格体检（2026-12-14，research/rule_audit.py）：首页8条合约规则用 pages/ledger.py 同一套函数从2021-11回放（币=币安1h，金银=Dukascopy现货1h，AMD/美光/戴尔=Dukascopy正股交易时段），
   判定标准写在脚本开头（可靠/候选/不用；周聚合 NW+块自助取宽、四段、同环境随机进场20次）。结果：单条都是候选，合起来显著（每笔+3.0U）。
   机械报警：最近183天回放合计 < 以前任何一个半年（月末滚动）→ 暂停。`python3 research/rule_audit.py --static <gh-pages>/env_static.json` 写 `rule_audit`

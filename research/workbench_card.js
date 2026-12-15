@@ -642,6 +642,24 @@ function renderSigLanes(rows) {
   box.innerHTML = SIGL.map(laneHTML).join("") + (no.length ? `<p class="ln-no">不做：${esc(no.join("、"))}</p>` : "");
   slideLanes(box);
 }
+// 美国大数据提醒：gh-pages events.json（手工维护，来源 bls.gov / federalreserve.gov），依据 research/event_bt.py
+let EVT = null;
+async function renderEvents() {
+  const box = $("evtList"); if (!box) return;
+  if (!EVT) { try { EVT = await (await fetch("events.json?" + Math.floor(Date.now() / 3.6e6))).json(); } catch (e) { box.innerHTML = `<p class="note">事件表没取到，过一会再看。</p>`; return; } }
+  const now = Date.now(), H = 3.6e6, wk = ["日", "一", "二", "三", "四", "五", "六"];
+  const up = (EVT.items || []).map((x) => Object.assign({}, x, { t: Date.parse(x.utc) })).filter((x) => x.t > now - 2 * H).slice(0, 4);
+  const bj = (t) => { const d = new Date(t + 8 * H), p2 = (n) => String(n).padStart(2, "0"); return `${d.getUTCMonth() + 1}月${d.getUTCDate()}日 周${wk[d.getUTCDay()]} ${p2(d.getUTCHours())}:${p2(d.getUTCMinutes())}`; };
+  const left = (t) => { const h = (t - now) / H; return h <= 0 ? `<b class="neg">刚公布，2小时内</b>` : h < 2 ? `<b class="neg">${Math.max(1, Math.round(h * 60))}分钟后</b>` : h < 48 ? `<b>${Math.round(h)}小时后</b>` : `${Math.round(h / 24)}天后`; };
+  box.innerHTML = up.length ? up.map((x) => `<div class="evt-r${x.t - now < 48 * H ? " soon" : ""}"><b>${x.k}</b><span>${bj(x.t)}</span><small>${left(x.t)}</small></div>`).join("")
+    : `<p class="note">表里没有之后的日期了，要补下一年。</p>`;
+  const wkN = up.filter((x) => x.t - now < 7 * 24 * H).length;
+  $("evtSub").textContent = wkN ? `7天内有 ${wkN} 个 · 北京时间` : "7天内没有 · 北京时间";
+  $("evtNote").textContent = EVT.facts || "";
+}
+document.addEventListener("DOMContentLoaded", () => { renderEvents(); setInterval(renderEvents, 5 * 60 * 1000); });
+if (document.readyState !== "loading") { renderEvents(); setInterval(renderEvents, 5 * 60 * 1000); }
+
 function renderTodo() {
   const el = $("todoList"); if (!el) return;
   const it = [], HELD = {}; for (const p of allPos()) { const g = U.groupOfSym(p.sym); HELD[g] = (HELD[g] || 0) + 1; }
