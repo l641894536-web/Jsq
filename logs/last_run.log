@@ -1,0 +1,41 @@
+<frozen site>:107: RuntimeWarning: Unexpected value in sys.prefix, expected /home/runner/work/Jsq/Jsq/venv, got /home/runner/work/Jsq/Jsq/code/../venv
+<frozen site>:107: RuntimeWarning: Unexpected value in sys.exec_prefix, expected /home/runner/work/Jsq/Jsq/venv, got /home/runner/work/Jsq/Jsq/code/../venv
+[binance] 06:08:29 1106 USD-M symbols in archive
+$TSMC: No data found, symbol may be delisted
+[binance] 06:08:49 stock perps: ['AAOIUSDT', 'AAPLUSDT', 'ABBVUSDT', 'ACNUSDT', 'ADBEUSDT', 'AGPUUSDT', 'AKAMUSDT', 'ALABUSDT', 'AMATUSDT', 'AMCUSDT', 'AMDUSDT', 'AMGNUSDT', 'AMZNUSDT', 'ANETUSDT', 'APLDUSDT', 'APPUSDT', 'ARMUSDT', 'ASMLUSDT', 'ASTSUSDT', 'AVGOUSDT', 'AXTIUSDT', 'BABAUSDT', 'BACUSDT', 'BEUSDT', 'BITOUSDT', 'BMNRUSDT', 'BNCUSDT', 'BOTUSDT', 'BSPUSDT', 'BWETUSDT', 'BXUSDT', 'CATUSDT', 'CBRSUSDT', 'CEGUSDT', 'CIENUSDT', 'COHRUSDT', 'COINUSDT', 'COSTUSDT', 'CRCLUSDT', 'CRDOUSDT', 'CRMLUSDT', 'CRMUSDT', 'CRWDUSDT', 'CRWVUSDT', 'CSCOUSDT', 'CVNAUSDT', 'CYPHUSDT', 'DDOGUSDT', 'DELLUSDT', 'DISUSDT', 'DJTUSDT', 'DKNGUSDT', 'DRAMUSDT', 'EBAYUSDT', 'EIDOUSDT', 'EQTUSDT', 'ETNUSDT', 'EWJUSDT', 'EWTUSDT', 'EWYUSDT', 'EWZSUSDT', 'EWZUSDT', 'FLEXUSDT', 'FLNCUSDT', 'FRHCUSDT', 'FTNTUSDT', 'FWDIUSDT', 'GDXUSDT', 'GEVUSDT', 'GLWUSDT', 'GMEUSDT', 'GOOGLUSDT', 'GPROUSDT', 'GSUSDT', 'GTLBUSDT', 'HDUSDT', 'HIMSUSDT', 'HOODUSDT', 'HPEUSDT', 'HUTUSDT', 'IBITUSDT', 'IBKRUSDT', 'IBMUSDT', 'INTCUSDT', 'INTWUSDT', 'IONQUSDT', 'IRENUSDT', 'IWMUSDT', 'JDUSDT', 'JNJUSDT', 'JPMUSDT', 'KLACUSDT', 'KORUUSDT', 'KOUSDT', 'KSTRUSDT', 'LITEUSDT', 'LLYUSDT', 'LRCXUSDT', 'LYTEUSDT', 'MARAUSDT', 'MCDUSDT', 'MDBUSDT', 'MELIUSDT', 'METAUSDT', 'MPUSDT', 'MRKUSDT', 'MRNAUSDT', 'MRVLUSDT', 'MSFTUSDT', 'MSTRUSDT', 'MSTUUSDT', 'MUUSDT', 'MUUUSDT', 'MVLLUSDT', 'NBISUSDT', 'NETUSDT', 'NFLXUSDT', 'NIOUSDT', 'NKEUSDT', 'NOKUSDT', 'NOWUSDT', 'NVDAUSDT', 'NVDLUSDT', 'NVOUSDT', 'OKLOUSDT', 'ONDSUSDT', 'ORCLUSDT', 'OXYUSDT', 'PANWUSDT', 'PATHUSDT', 'PAYPUSDT', 'PDDUSDT', 'PENGUSDT', 'PFEUSDT', 'PLTRUSDT', 'PYPLUSDT', 'QCOMUSDT', 'QQQUSDT', 'RAMUSDT', 'RDDTUSDT', 'RDWUSDT', 'RIVNUSDT', 'RKLBUSDT', 'RUMUSDT', 'SECZUSDT', 'SHAZUSDT', 'SHOPUSDT', 'SKDDUSDT', 'SKHYUSDT', 'SKUUUSDT', 'SMCIUSDT', 'SMHUSDT', 'SMRUSDT', 'SNOWUSDT', 'SNPSUSDT', 'SNXXUSDT', 'SOFIUSDT', 'SONYUSDT', 'SOXLUSDT', 'SOXSUSDT', 'SOXXUSDT', 'SPCXUSDT', 'SPYUSDT', 'SQQQUSDT', 'STMUSDT', 'STRCUSDT', 'TBTUSDT', 'TEAMUSDT', 'TEMUSDT', 'TERUSDT', 'TMFUSDT', 'TQQQUSDT', 'TSLAUSDT', 'TSLLUSDT', 'TSMUSDT', 'TTWOUSDT', 'TWSTUSDT', 'TXNUSDT', 'TZAUSDT', 'UBERUSDT', 'UNHUSDT', 'URNMUSDT', 'USARUSDT', 'UVXYUSDT', 'VKTXUSDT', 'VRTUSDT', 'VSTUSDT', 'VUSDT', 'WDCUSDT', 'WENUSDT', 'WMTUSDT', 'XBIUSDT', 'XLEUSDT', 'XOMUSDT', 'ZCSHUSDT', 'ZMUSDT', 'ZSUSDT']
+[binance] 06:08:49 planning 1401 symbol/interval jobs
+[binance] 06:08:57 2 archive files to download
+[binance] 06:08:58 spot_15m: +96 rows
+[binance] 06:08:58 spot_1h: +24 rows
+[binance_extra] 06:08:58 archive monthly: ['aggTrades', 'bookTicker', 'fundingRate', 'indexPriceKlines', 'klines', 'markPriceKlines', 'premiumIndexKlines', 'trades'] daily: ['aggTrades', 'bookDepth', 'bookTicker', 'indexPriceKlines', 'klines', 'markPriceKlines', 'metrics', 'premiumIndexKlines', 'trades']
+[binance_extra] 06:09:01 funding: 0 monthly files listed to fetch
+[binance_extra] 06:09:18 metrics: nothing new listed
+[dukascopy] 06:11:55 77 symbol-months to fetch, probing 0 new symbols, skipping 19 absent symbols / 2248 absent months
+[dukascopy] ERROR COHRUSUSD 2023-12: 503 Server Error: Service Unavailable for url: https://datafeed.dukascopy.com/datafeed/COHRUSUSD/2023/11/BID_candles_hour_1.bi5
+[dukascopy] ERROR COHRUSUSD 2024-01: 503 Server Error: Service Unavailable for url: https://datafeed.dukascopy.com/datafeed/COHRUSUSD/2024/00/BID_candles_hour_1.bi5
+[dukascopy] ERROR COHRUSUSD 2024-02: HTTPSConnectionPool(host='datafeed.dukascopy.com', port=443): Max retries exceeded with url: /datafeed/COHRUSUSD/2024/01/BID_candles_hour_1.bi5 (Caused by ConnectTimeoutError(<HTTPSConnection(host='datafeed.dukascopy.com', port=443) at 0x7f26a0d1d810>, 'Connection to datafeed.dukascopy.com timed out. (connect timeout=10)'))
+[dukascopy] ERROR COHRUSUSD 2024-03: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+[dukascopy] ERROR COHRUSUSD 2024-04: HTTPSConnectionPool(host='datafeed.dukascopy.com', port=443): Read timed out. (read timeout=10)
+[dukascopy] ERROR COHRUSUSD 2024-09: 503 Server Error: Service Unavailable for url: https://datafeed.dukascopy.com/datafeed/COHRUSUSD/2024/08/BID_candles_hour_1.bi5
+[dukascopy] ERROR COHRUSUSD 2024-10: 503 Server Error: Service Unavailable for url: https://datafeed.dukascopy.com/datafeed/COHRUSUSD/2024/09/BID_candles_hour_1.bi5
+[dukascopy] 06:28:50 1h: +0 rows from 0 files
+[dukascopy] 06:28:59 5m: 28 symbol-months to fetch
+[dukascopy] ERROR 5m DELLUSUSD 2020-01: 01: HTTPSConnectionPool(host='datafeed.dukascopy.com', port=443): Read timed out. (read timeout=20); 03: 503 Server Error: Service Unavailable for url: https://datafeed.dukascopy.com/datafeed/DELLUSUSD/2020/00/03/BID_candles_; 05: HTTPSConnectionPool(host='datafeed.dukascopy.com', port=443): Max retries exceeded with url: /datafeed/DELLUSUSD/2020/00
+[dukascopy] ERROR 5m DELLUSUSD 2020-02: 02: 503 Server Error: Service Unavailable for url: https://datafeed.dukascopy.com/datafeed/DELLUSUSD/2020/01/02/BID_candles_; 04: HTTPSConnectionPool(host='datafeed.dukascopy.com', port=443): Read timed out. (read timeout=20); 05: HTTPSConnectionPool(host='datafeed.dukascopy.com', port=443): Read timed out. (read timeout=10)
+[dukascopy] ERROR 5m DELLUSUSD 2020-03: 03: HTTPSConnectionPool(host='datafeed.dukascopy.com', port=443): Read timed out. (read timeout=20); 04: HTTPSConnectionPool(host='datafeed.dukascopy.com', port=443): Max retries exceeded with url: /datafeed/DELLUSUSD/2020/02; 08: 503 Server Error: Service Unavailable for url: https://datafeed.dukascopy.com/datafeed/DELLUSUSD/2020/02/08/BID_candles_
+[dukascopy] ERROR 5m DELLUSUSD 2020-04: 07: HTTPSConnectionPool(host='datafeed.dukascopy.com', port=443): Read timed out. (read timeout=20); 08: HTTPSConnectionPool(host='datafeed.dukascopy.com', port=443): Max retries exceeded with url: /datafeed/DELLUSUSD/2020/03; 09: HTTPSConnectionPool(host='datafeed.dukascopy.com', port=443): Read timed out. (read timeout=10)
+[dukascopy] ERROR 5m DELLUSUSD 2020-05: 07: HTTPSConnectionPool(host='datafeed.dukascopy.com', port=443): Read timed out. (read timeout=20); 08: HTTPSConnectionPool(host='datafeed.dukascopy.com', port=443): Read timed out. (read timeout=10); 10: 503 Server Error: Service Unavailable for url: https://datafeed.dukascopy.com/datafeed/DELLUSUSD/2020/04/10/BID_candles_
+[dukascopy] ERROR 5m DELLUSUSD 2020-06: 01: HTTPSConnectionPool(host='datafeed.dukascopy.com', port=443): Read timed out. (read timeout=10); 02: HTTPSConnectionPool(host='datafeed.dukascopy.com', port=443): Max retries exceeded with url: /datafeed/DELLUSUSD/2020/05; 03: 503 Server Error: Service Unavailable for url: https://datafeed.dukascopy.com/datafeed/DELLUSUSD/2020/05/03/BID_candles_
+[dukascopy] 06:54:42 5m: +0 rows from 0 months, 28 months still missing
+[us] 06:55:28 daily ok 690/690, +0 rows
+[a_share] 06:56:05 target end date 2026-12-18
+[a_share] 07:03:29 1202 stocks to fetch (5543 in universe)
+[a_share] 07:03:45 bars 250/1202  0.06s/stock
+[a_share] 07:03:59 bars 500/1202  0.06s/stock
+[a_share] 07:04:13 bars 750/1202  0.06s/stock
+[a_share] 07:04:26 bars 1000/1202  0.06s/stock
+[a_share] 07:04:42 writing 8,414 bar rows
+[a_share_min] 07:04:47 21 chunks for 21 codes, through 2026-12-18
+[a_share_min] 07:04:53 20/21 chunks, 4,800 rows, 0.3s/chunk
+[a_share_min] 07:04:54 writing 5,040 rows
+{"us_universe": [true, 0], "binance": [true, 0], "us": [true, 0], "a_share": [true, 0], "dukascopy": [false, 13], "binance_extra": [true, 0], "a_share_min": [true, 0]}
